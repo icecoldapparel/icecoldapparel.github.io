@@ -1,0 +1,1455 @@
+<!doctype html>
+<!-- Before going live: host on HTTPS, set PAYPAL_EMAIL, and always confirm each order's amount in PayPal before shipping. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action https://www.paypal.com; base-uri 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>ICE COLD APPAREL Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root, :root[data-theme] {
+        color-scheme: dark;
+        --x-bg: #06080b;
+        --x-panel: #0e1319;
+        --x-ice: #a8e1ff;
+        --x-ice-soft: rgb(168 225 255 / 0.14);
+        --x-chrome: linear-gradient(180deg, #f4f8fb 0%, #b9c6d1 45%, #eef3f7 55%, #8e9ba6 100%);
+        --x-head: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Oswald", var(--sans);
+      }
+      body {
+        background:
+          radial-gradient(1200px 500px at 50% -120px, rgb(120 190 235 / 0.16), transparent 70%),
+          var(--x-bg);
+      }
+      .x-head { font-family: var(--x-head); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; font-stretch: condensed; }
+      .x-chrome { color: #dfe7ee; text-shadow: 0 1px 0 #8e9ba6, 0 0 18px rgb(168 225 255 / 0.35); }
+
+      /* Sticky top bar */
+      .x-bar {
+        position: sticky; top: 0; z-index: 30;
+        margin-inline: calc(var(--gutter) * -1);
+        padding: 10px var(--gutter);
+        display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px;
+        background: rgb(6 8 11 / 0.82);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom: 1px solid var(--x-ice-soft);
+      }
+      .x-mark { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 24px; text-decoration: none; white-space: nowrap; }
+      .x-mark small { font-family: var(--sans); font-size: var(--size-caption); color: var(--x-ice); letter-spacing: 0.12em; margin-left: 6px; vertical-align: middle; }
+      .x-links { grid-column: 1 / -1; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -8px; }
+      .x-links::-webkit-scrollbar { display: none; }
+      .x-links a { flex: none; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 10px; font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); text-decoration: none; border-radius: var(--r-s); }
+      .x-links a:hover { color: var(--x-ice); }
+      @media (min-width: 900px) {
+        .x-bar { grid-template-columns: auto 1fr auto; }
+        .x-links { grid-column: auto; grid-row: 1; grid-column-start: 2; justify-content: center; margin: 0; }
+      }
+      .x-cartbtn {
+        position: relative; display: inline-grid; place-items: center;
+        width: var(--tap); height: var(--tap); border-radius: 50%;
+        border: 1px solid var(--x-ice-soft); background: var(--x-panel); color: var(--text-primary); cursor: pointer;
+      }
+      .x-cartbtn:hover { border-color: var(--x-ice); }
+      .x-count {
+        position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+        display: grid; place-items: center; border-radius: var(--r-pill);
+        background: var(--x-ice); color: #06080b; font: var(--weight-bold) var(--size-caption)/1 var(--sans);
+      }
+      .x-count[data-zero] { background: var(--fill-tertiary); color: var(--text-secondary); }
+
+      /* Christmas sale */
+      .x-salebar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px;
+        margin-inline: calc(var(--gutter) * -1); min-height: var(--tap); padding: 8px var(--gutter);
+        background: linear-gradient(90deg, #5c0f1c, #1a2a36 50%, #5c0f1c); border-bottom: 1px solid var(--x-ice-soft);
+        color: #f4f8fb; font: var(--type-small); text-align: center; text-decoration: none; letter-spacing: 0.04em;
+      }
+      .x-salebar .x-head { font-size: 18px; color: #dfe7ee; }
+      .x-salebar b { color: var(--x-ice); text-transform: uppercase; }
+      .x-salebar[hidden], .x-salehero[hidden] { display: none; }
+      .x-salehero {
+        display: grid; gap: 6px; justify-self: start; padding: 14px 20px; border-radius: var(--r-l);
+        background: linear-gradient(135deg, #5c0f1c, #1a2a36); border: 1px solid var(--x-ice-soft);
+        box-shadow: 0 0 40px rgb(168 225 255 / 0.12); color: #f4f8fb !important; max-width: none !important;
+      }
+      .x-salehero .x-head { font-size: clamp(26px, 6vw, 40px); color: #dfe7ee; text-shadow: 0 0 18px rgb(168 225 255 / 0.35); }
+      .x-salehero span:last-child { font: var(--type-small); letter-spacing: 0.04em; }
+      .x-salehero b { color: var(--x-ice); text-transform: uppercase; }
+      .x-price s { color: var(--text-secondary); font-weight: var(--weight-regular); font-size: max(12px, 0.75em); }
+      .x-opt s { color: var(--text-secondary); font-weight: var(--weight-regular); }
+      .x-opt input:checked + span s { color: inherit; opacity: 0.6; }
+      .x-saleprice { color: var(--x-ice); }
+
+      /* Hero */
+      .x-hero { display: grid; gap: 20px; padding-bottom: 8px; }
+      .x-hero img { width: 100%; height: auto; border-radius: var(--r-l); border: 1px solid var(--x-ice-soft); box-shadow: 0 0 60px rgb(120 190 235 / 0.18); }
+      .x-hero h1 { font-size: clamp(48px, 11vw, 104px); }
+      .x-hero p { font: var(--type-lede); color: var(--text-secondary); max-width: 46ch; }
+      .x-tagline { font: var(--type-label) !important; color: var(--x-ice) !important; letter-spacing: 0.06em; }
+
+      .x-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--r-pill);
+        background-color: #d3dde6; background-image: var(--x-chrome); color: #06080b; text-decoration: none; cursor: pointer;
+        font: var(--weight-bold) var(--size-body)/1 var(--sans); text-transform: uppercase; letter-spacing: 0.08em;
+        transition: transform var(--dur-quick) ease, box-shadow var(--dur-quick) ease;
+      }
+      .x-cta:hover { box-shadow: 0 0 24px rgb(168 225 255 / 0.35); }
+      .x-cta:active { transform: scale(0.97); }
+      .x-hero .x-cta { justify-self: start; }
+
+      .x-h2 { font-size: clamp(36px, 7vw, 56px); }
+      .section .head h2.x-h2 { font-family: var(--x-head); }
+
+      /* Filters */
+      .x-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-filter {
+        min-height: var(--tap); padding: 0 16px; border-radius: var(--r-pill);
+        border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary);
+        font: var(--type-label); text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
+      }
+      .x-filter:hover { border-color: var(--x-ice); }
+      .x-filter[aria-pressed="true"] { background: var(--x-ice); border-color: var(--x-ice); color: #06080b; }
+      .x-shown { font: var(--type-small); color: var(--text-secondary); }
+
+      /* Product grid */
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+      .x-card { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-l); background: var(--x-panel); border: 1px solid var(--stroke-secondary); overflow: hidden; }
+      .x-card.x-hide { display: none; }
+      .x-card__img { position: relative; aspect-ratio: 4 / 5; background: radial-gradient(circle at 50% 35%, #1b2530, #0a0e13 75%); }
+      .x-new {
+        position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: var(--r-pill);
+        background-color: #d3dde6; background-image: var(--x-chrome); color: #06080b;
+        font: var(--weight-bold) var(--size-caption)/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em;
+      }
+      .x-groups { display: grid; gap: 48px; }
+      .x-group { display: grid; gap: 16px; scroll-margin-top: 120px; }
+      .x-group.x-hide { display: none; }
+      .x-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--x-ice-soft); }
+      .x-group__head h3 { font-size: clamp(28px, 5vw, 40px); }
+      .x-group__head p { font: var(--type-small); color: var(--text-secondary); }
+      .x-note { font: var(--type-caption); color: var(--text-secondary); }
+      .x-row .x-wide { grid-column: 1 / -1; }
+      .x-card__img img { width: 100%; height: 100%; object-fit: contain; }
+      .x-card__body { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; }
+      .x-card h3 { font: var(--type-body-strong); }
+      .x-tag { align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); background: #16303f; color: var(--x-ice); font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-price { font: var(--type-heading); font-variant-numeric: tabular-nums; }
+      .x-row { display: grid; grid-template-columns: 1fr 84px; gap: 8px; margin-top: auto; }
+      .x-row label { display: grid; gap: 4px; font: var(--type-caption); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-row select {
+        min-height: var(--tap); width: 100%; padding: 0 10px; border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary); background: var(--x-bg); color: var(--text-primary); font: var(--type-small);
+      }
+      .x-row select:focus-visible { outline: 2px solid var(--x-ice); }
+      .x-card .x-cta { width: 100%; min-height: var(--tap); font-size: var(--size-small); }
+      .x-msg { min-height: 16px; font: var(--type-caption); color: var(--x-ice); }
+      .x-msg[data-err] { color: var(--fill-system-red); }
+
+      /* Cart drawer */
+      .x-scrim { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.6); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+      .x-scrim.is-open { opacity: 1; pointer-events: auto; }
+      .x-drawer {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+        width: min(420px, 100%); display: flex; flex-direction: column;
+        background: var(--x-panel); border-left: 1px solid var(--x-ice-soft);
+        transform: translateX(100%); transition: transform 280ms var(--ease-out);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .x-drawer.is-open { transform: none; box-shadow: -20px 0 60px rgb(0 0 0 / 0.5); }
+      @media (prefers-reduced-motion: reduce) { .x-drawer, .x-scrim { transition: none; } }
+      .x-drawer__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 20px; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-drawer__top h2 { font-size: 32px; }
+      .x-x { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); font-size: 20px; cursor: pointer; }
+      .x-lines { list-style: none; margin: 0; padding: 8px 20px; overflow-y: auto; flex: 1; }
+      .x-line { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-line__name { font: var(--type-label); }
+      .x-line__opt { font: var(--type-caption); color: var(--text-secondary); }
+      .x-line__price { font: var(--type-body-strong); font-variant-numeric: tabular-nums; text-align: right; }
+      .x-line__ctrl { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+      .x-step { width: var(--tap); height: var(--tap); border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--x-bg); color: var(--text-primary); font-size: 18px; cursor: pointer; }
+      .x-step:disabled { opacity: 0.4; cursor: default; }
+      .x-qtyval { min-width: 24px; text-align: center; font: var(--type-label); font-variant-numeric: tabular-nums; }
+      .x-remove { margin-left: auto; min-height: var(--tap); padding: 0 8px; border: 0; background: none; color: var(--text-secondary); font: var(--type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .x-remove:hover { color: var(--text-primary); }
+      .x-empty { padding: 32px 20px; color: var(--text-secondary); text-align: center; }
+      .x-sum { padding: 16px 20px 20px; border-top: 1px solid var(--stroke-secondary); display: grid; gap: 12px; }
+      .x-sum dl { margin: 0; display: grid; gap: 6px; }
+      .x-sum dl div { display: flex; justify-content: space-between; font: var(--type-small); color: var(--text-secondary); }
+      .x-sum dl dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+      .x-sum dl .x-total { padding-top: 8px; border-top: 1px solid var(--stroke-secondary); font: var(--type-body-strong); color: var(--text-primary); }
+      .x-freehint { font: var(--type-caption); color: var(--x-ice); }
+      .x-paypal {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 50px; border-radius: var(--r-pill); background: #ffc439; color: #111;
+        font: var(--weight-bold) var(--size-body)/1 var(--sans); text-decoration: none; cursor: pointer;
+      }
+      .x-paypal:hover { background: #f2ba36; }
+      .x-paypal b { font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
+      .x-paypal b span { color: #0070e0; }
+      .x-paypal b i { font-style: italic; color: #003087; }
+      .x-paypal[aria-disabled="true"] { background: #5a5236; color: #f5f5f7; cursor: not-allowed; }
+      .x-paypal[aria-disabled="true"] b span, .x-paypal[aria-disabled="true"] b i { color: inherit; }
+      .x-fallback { font: var(--type-caption); color: var(--text-secondary); overflow-wrap: anywhere; }
+      .x-fallback a { color: var(--x-ice); }
+      .x-secure { display: flex; align-items: center; gap: 6px; font: var(--type-caption); color: var(--text-secondary); }
+      .x-secure svg { flex: none; }
+
+      /* Design Your Fit studio */
+      #studio, #shop { scroll-margin-top: 110px; }
+      .x-studio { display: grid; gap: 20px; grid-template-areas: "stage" "cap" "ctrl" "buy"; }
+      @media (min-width: 900px) {
+        .x-studio { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "stage ctrl" "cap ctrl" "buy ctrl"; gap: 20px 32px; align-items: start; }
+      }
+      .x-stage { grid-area: stage; position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--r-l); background: #e9eaec; border: 1px solid var(--x-ice-soft); box-shadow: 0 0 60px rgb(120 190 235 / 0.14); }
+      @media (max-width: 599px) { .x-stage { width: auto; margin-inline: calc(var(--gutter) * -1); border-radius: 0; border-inline: 0; } }
+      .x-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .x-stage img[hidden] { display: none; }
+      .x-stage__tag { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 4px 10px; border-radius: var(--r-pill); background: rgb(6 8 11 / 0.78); color: var(--x-ice); font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-cap { grid-area: cap; font: var(--type-heading); color: var(--text-primary); min-height: 2.6em; }
+      .x-cap b { font-family: var(--x-head); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; color: var(--x-ice); }
+      .x-ctrl { grid-area: ctrl; display: grid; gap: 20px; margin: 0; }
+      .x-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .x-field[hidden] { display: none; }
+      .x-field legend { padding: 0; margin-bottom: 8px; font: var(--type-caption); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-opts--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .x-opt { position: relative; display: block; }
+      .x-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .x-opt span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 6px 16px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); color: var(--text-primary); font: var(--type-label); text-align: center; }
+      .x-opts--grid .x-opt span { border-radius: var(--r-s); padding: 6px 10px; }
+      .x-opt:hover span { border-color: var(--x-ice); }
+      .x-opt input:checked + span { background: var(--x-ice); border-color: var(--x-ice); color: #06080b; }
+      .x-opt input:focus-visible + span { outline: 2px solid var(--x-ice); outline-offset: 2px; }
+      .x-sw { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.4); }
+      .x-buy { grid-area: buy; display: grid; gap: 10px; }
+      .x-buy__row { display: flex; align-items: center; gap: 16px; }
+      .x-buy__row .x-price { font: var(--type-title); }
+      .x-buy__row .x-cta { flex: 1; }
+
+      /* Card extras */
+      .x-zoom { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-ice-soft); background: rgb(6 8 11 / 0.7); color: var(--text-primary); cursor: pointer; }
+      .x-zoom:hover { border-color: var(--x-ice); }
+      .x-card__img img[hidden] { display: none; }
+      .x-views { display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-views button { min-height: var(--tap); padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-secondary); font: var(--type-caption); cursor: pointer; }
+      .x-views button[aria-pressed="true"] { border-color: var(--x-ice); color: var(--x-ice); }
+      .x-btns { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+      .x-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--x-ice); background: transparent; color: var(--x-ice); font: var(--weight-bold) var(--size-small)/1 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; }
+      .x-ghost:hover { background: var(--x-ice-soft); }
+
+      /* Lightbox */
+      .x-lb { width: min(720px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--x-ice-soft); border-radius: var(--r-l); background: var(--x-panel); color: var(--text-primary); overflow: auto; }
+      .x-lb::backdrop { background: rgb(0 0 0 / 0.75); }
+      .x-lb__img { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin-inline: auto; background: radial-gradient(circle at 50% 35%, #1b2530, #0a0e13 75%); }
+      .x-lb__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .x-lb .x-x { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgb(6 8 11 / 0.75); }
+      .x-lb__cap { display: grid; gap: 6px; padding: 16px 20px 20px; }
+      .x-lb__cap h2 { font: var(--type-heading); }
+      .x-lb__cap p { font: var(--type-small); color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <a class="x-salebar" href="#shop" data-filter="All" data-sale><span aria-hidden="true">❄</span> <span class="x-head">Ice Cold Christmas Sale</span> — <b>20% off everything</b> · Ends Dec 25 <span aria-hidden="true">❄</span></a>
+      <header class="x-bar">
+        <a class="x-mark x-head x-chrome" href="#top" aria-label="ICE COLD APPAREL, back to top">Ice Cold Apparel</a>
+        <nav class="x-links" aria-label="Store">
+          <a href="#studio">Design Your Fit</a>
+          <a href="#shop" data-filter="All">Shop</a>
+          <a href="#shop" data-filter="Hoodies">Hoodies</a>
+          <a href="#shop" data-filter="Sweat Sets">Sets</a>
+          <a href="#shop" data-filter="Swim">Swim</a>
+          <a href="#shop" data-filter="Hats &amp; Accessories">Hats</a>
+          <a href="#shop" data-filter="Bags">Bags</a>
+          <a href="#shop" data-filter="Phone &amp; Tech">Tech</a>
+          <a href="#shop" data-filter="Home">Home</a>
+          <a href="#about">About</a>
+          <a href="#shipping">Shipping &amp; Returns</a>
+        </nav>
+        <button class="x-cartbtn" type="button" id="cart-open" aria-controls="cart" aria-expanded="false" aria-label="Open cart, 0 items">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="x-count" id="cart-count" data-zero aria-hidden="true">0</span>
+        </button>
+      </header>
+
+      <main class="main">
+        <section class="x-hero" aria-labelledby="hero-title">
+          <img src="skull-logo-banner.jpg" alt="ICE COLD APPAREL icy skull logo" width="1024" height="559" />
+          <p class="x-salehero" data-sale><span class="x-head">Ice Cold Christmas Sale</span><span><b>20% off everything</b> · Ends Dec 25 · Already applied at checkout</span></p>
+          <p class="x-tagline">N49 · Where the winter grows cold and the people do too.</p>
+          <h1 class="x-head x-chrome" id="hero-title">Stay Ice Cold.</h1>
+          <p>Heavyweight streetwear for men and women. Hoodies, sweat sets, tees, swim, hats, underwear and footwear, plus phone cases, home goods, bags, drinkware and more in your pick of design.</p>
+          <div class="links">
+            <a class="x-cta" href="#studio">Design Your Fit</a>
+            <a class="x-ghost" href="#shop" data-filter="All">Shop the Drop</a>
+          </div>
+        </section>
+
+        <section class="section" id="studio" data-nav="Studio">
+          <div class="head">
+            <p class="head__eyebrow">Live preview</p>
+            <h2 class="x-h2 x-head">Design Your Fit</h2>
+            <p class="head__sub">Pick a style, a design and a color. See it before you buy it.</p>
+          </div>
+          <form class="x-studio" id="studio-form" onsubmit="return false">
+            <div class="x-stage" id="stage" role="img" aria-label="Hoodie preview">
+              <img src="hoodie-black-back.jpg" alt="" data-k="hb-black" />
+              <img src="hoodie-navy-back.jpg" alt="" data-k="hb-navy" hidden />
+              <img src="hoodie-heather-grey-back.jpg" alt="" data-k="hb-heather-grey" hidden />
+              <img src="hoodie-black-front.jpg" alt="" data-k="hf-black" hidden />
+              <img src="hoodie-navy-front.jpg" alt="" data-k="hf-navy" hidden />
+              <img src="hoodie-heather-grey-front.jpg" alt="" data-k="hf-heather-grey" hidden />
+              <img src="jogger-black.jpg" alt="" data-k="jg-black" hidden />
+              <img src="jogger-navy.jpg" alt="" data-k="jg-navy" hidden />
+              <img src="jogger-heather-grey.jpg" alt="" data-k="jg-heather-grey" hidden />
+              <img src="back-ride-the-storm.png" alt="" data-k="bk-ride-the-storm" hidden />
+              <img src="back-biker-girl.png" alt="" data-k="bk-biker-girl" hidden />
+              <img src="back-ice-cream-truck.png" alt="" data-k="bk-ice-cream-truck" hidden />
+              <img src="back-skeleton-ice.png" alt="" data-k="bk-skeleton-ice" hidden />
+              <img src="back-danger-cold-zone.png" alt="" data-k="bk-danger-cold-zone" hidden />
+              <img src="back-n49-winter-wide.png" alt="" data-k="bk-n49-winter-wide" hidden />
+              <img src="back-snow-wolf.png" alt="" data-k="bk-snow-wolf" hidden />
+              <img src="back-northern-boy.png" alt="" data-k="bk-northern-boy" hidden />
+              <img src="back-santa-storm.png" alt="" data-k="bk-santa-storm" hidden />
+              <img src="back-winged-rider.png" alt="" data-k="bk-winged-rider" />
+              <img src="set-ride-the-storm.png" alt="" data-k="st-ride-the-storm" hidden />
+              <img src="set-biker-girl.png" alt="" data-k="st-biker-girl" hidden />
+              <img src="set-ice-cream-truck.png" alt="" data-k="st-ice-cream-truck" hidden />
+              <img src="set-skeleton-ice.png" alt="" data-k="st-skeleton-ice" hidden />
+              <img src="set-danger-cold-zone.png" alt="" data-k="st-danger-cold-zone" hidden />
+              <img src="set-n49-winter-wide.png" alt="" data-k="st-n49-winter-wide" hidden />
+              <img src="set-snow-wolf.png" alt="" data-k="st-snow-wolf" hidden />
+              <img src="set-northern-boy.png" alt="" data-k="st-northern-boy" hidden />
+              <img src="set-santa-storm.png" alt="" data-k="st-santa-storm" hidden />
+              <img src="set-winged-rider.png" alt="" data-k="st-winged-rider" hidden />
+              <img src="front-n49.png" alt="" data-k="fl-n49" hidden />
+              <img src="front-icecold.png" alt="" data-k="fl-icecold" hidden />
+              <img src="lowerback.png" alt="" data-k="lowerback" />
+              <img src="hip-n49.png" alt="" data-k="hip" hidden />
+              <span class="x-stage__tag" id="stage-tag">Back view</span>
+            </div>
+            <p class="x-cap" id="studio-cap" aria-live="polite"><b>Winged Rider</b> on Black — N49 eye up front, ICE COLD across the lower back. Built for the cold.</p>
+
+            <div class="x-ctrl">
+              <fieldset class="x-field">
+                <legend>Style</legend>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="radio" name="style" value="hoodie" checked /><span>Hoodie · $55</span></label>
+                  <label class="x-opt"><input type="radio" name="style" value="set" /><span>Sweat Set · $85</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="x-field">
+                <legend>Design</legend>
+                <div class="x-opts x-opts--grid">
+                  <label class="x-opt"><input type="radio" name="design" value="ride-the-storm" /><span>Ride The Storm</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="biker-girl" /><span>Biker Girl</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="ice-cream-truck" /><span>Ice Cream Truck</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="skeleton-ice" /><span>Skeleton Ice</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="danger-cold-zone" /><span>Danger Cold Zone</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="n49-winter-wide" /><span>N49 Northern Lights</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="snow-wolf" /><span>Snow Wolf</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="northern-boy" /><span>Northern Boy</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="santa-storm" /><span>Santa Storm</span></label>
+                  <label class="x-opt"><input type="radio" name="design" value="winged-rider" checked /><span>Winged Rider</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="x-field">
+                <legend>Color</legend>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="radio" name="color" value="black" checked /><span><i class="x-sw" style="background:#141517"></i>Black</span></label>
+                  <label class="x-opt"><input type="radio" name="color" value="navy" /><span><i class="x-sw" style="background:#1d2a48"></i>Navy</span></label>
+                  <label class="x-opt"><input type="radio" name="color" value="heather-grey" /><span><i class="x-sw" style="background:#a3a6ab"></i>Heather Grey</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="x-field">
+                <legend>Front chest logo</legend>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="radio" name="logo" value="n49" checked /><span>N49 Eye</span></label>
+                  <label class="x-opt"><input type="radio" name="logo" value="icecold" /><span>ICE COLD</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="x-field" id="view-field">
+                <legend>View</legend>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="radio" name="view" value="front" /><span>Front</span></label>
+                  <label class="x-opt"><input type="radio" name="view" value="back" checked /><span>Back</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="x-field" id="size-field">
+                <legend>Size</legend>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="radio" name="size" value="S" /><span>S</span></label>
+                  <label class="x-opt"><input type="radio" name="size" value="M" /><span>M</span></label>
+                  <label class="x-opt"><input type="radio" name="size" value="L" /><span>L</span></label>
+                  <label class="x-opt"><input type="radio" name="size" value="XL" /><span>XL</span></label>
+                  <label class="x-opt"><input type="radio" name="size" value="2XL" /><span>2XL</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="x-buy">
+              <div class="x-buy__row">
+                <p class="x-price" id="studio-price">$55.00</p>
+                <button class="x-cta" type="button" id="studio-add">Add to cart</button>
+              </div>
+              <p class="x-msg" id="studio-msg" aria-live="polite"></p>
+              <p class="fineprint">Preview is a digital mockup; print colors may vary slightly.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="section" id="shop" data-nav="Shop">
+          <div class="head">
+            <h2 class="x-h2 x-head">The Drop</h2>
+            <p class="head__sub"><span id="drop-count">93 pieces, 79 of them new.</span> Pick your options, preview, add to cart, pay with PayPal.</p>
+          </div>
+          <div class="x-filters" role="group" aria-label="Filter by category">
+            <button class="x-filter" type="button" data-filter="All" aria-pressed="true">All</button>
+            <button class="x-filter" type="button" data-filter="Hoodies" aria-pressed="false">Hoodies</button>
+            <button class="x-filter" type="button" data-filter="Sweat Sets" aria-pressed="false">Sweat Sets</button>
+            <button class="x-filter" type="button" data-filter="Tees" aria-pressed="false">Tees</button>
+            <button class="x-filter" type="button" data-filter="Swim" aria-pressed="false">Swim</button>
+            <button class="x-filter" type="button" data-filter="Hats &amp; Accessories" aria-pressed="false">Hats &amp; Accessories</button>
+            <button class="x-filter" type="button" data-filter="Underwear &amp; Socks" aria-pressed="false">Underwear &amp; Socks</button>
+            <button class="x-filter" type="button" data-filter="Footwear" aria-pressed="false">Footwear</button>
+            <button class="x-filter" type="button" data-filter="Bags" aria-pressed="false">Bags</button>
+            <button class="x-filter" type="button" data-filter="Cups" aria-pressed="false">Cups</button>
+            <button class="x-filter" type="button" data-filter="Phone &amp; Tech" aria-pressed="false">Phone &amp; Tech</button>
+            <button class="x-filter" type="button" data-filter="Home" aria-pressed="false">Home</button>
+            <button class="x-filter" type="button" data-filter="Hats" aria-pressed="false">Hats</button>
+            <button class="x-filter" type="button" data-filter="Small Stuff" aria-pressed="false">Small Stuff</button>
+            <button class="x-filter" type="button" data-filter="Drinkware &amp; More" aria-pressed="false">Drinkware &amp; More</button>
+          </div>
+          <p class="x-shown" id="shown" aria-live="polite">Showing all 93 items</p>
+          <div class="x-groups" id="grid">
+            <div class="x-group" data-cat="Hoodies" id="cat-hoodies">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Hoodies</h3><p>Pullovers, zips, crops and the bomber</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="chrome-drip-hoodie">
+                  <div class="x-card__img"><img src="mock-chrome-hoodie.jpg" alt="ICE COLD Chrome Drip Pullover Hoodie" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="frozen-abyss-hoodie">
+                  <div class="x-card__img"><img src="mock-frozen-abyss-hoodie.jpg" alt="Frozen Abyss Pullover Hoodie" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="exp-n49-zip">
+                  <div class="x-card__img"><img src="mock-exp-zip.jpg" alt="EXP-N49 Classified Zip Hoodie" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="freeze-world-zip">
+                  <div class="x-card__img"><img src="mock-freeze-zip.jpg" alt="Freeze The World Zip Hoodie" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="ice-machine-bomber">
+                  <div class="x-card__img"><img src="mock-ice-machine-jacket.jpg" alt="Ice Machine Bomber Jacket" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="n49-eye-crop-zip">
+                  <div class="x-card__img"><img src="mock-n49-crop-zip.jpg" alt="N49 Eye Cropped Zip Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="n49-ufo-crop">
+                  <div class="x-card__img"><img src="mock-ufo-crop.jpg" alt="N49 Roadside UFO Cropped Pullover Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="ice-cold-ufo-crop">
+                  <div class="x-card__img"><img src="mock-ufo-cow-crop.jpg" alt="Ice Cold UFO Cropped Pullover Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-ride-the-storm">
+                  <div class="x-card__img"><img src="hoodie-ride-the-storm-640.jpg" alt="Ride The Storm Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-biker-girl">
+                  <div class="x-card__img"><img src="hoodie-biker-girl-640.jpg" alt="Biker Girl Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-ice-cream-truck">
+                  <div class="x-card__img"><img src="hoodie-ice-cream-truck-640.jpg" alt="Ice Cream Truck Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-skeleton-ice">
+                  <div class="x-card__img"><img src="hoodie-skeleton-ice-640.jpg" alt="Skeleton Ice Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-danger-cold-zone">
+                  <div class="x-card__img"><img src="hoodie-danger-cold-zone-640.jpg" alt="Danger Cold Zone Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-n49-northern-lights">
+                  <div class="x-card__img"><img src="hoodie-n49-northern-lights-640.jpg" alt="N49 Northern Lights Hoodie" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-snow-wolf">
+                  <div class="x-card__img"><img src="hoodie-snow-wolf-640.jpg" alt="Snow Wolf Hoodie, back" data-view="Back" loading="lazy" /><img src="hoodie-snow-wolf-front-640.jpg" alt="Snow Wolf Hoodie, N49 Eye front" data-view="N49 front" loading="lazy" hidden /><img src="hoodie-snow-wolf-icfront-640.jpg" alt="Snow Wolf Hoodie, ICE COLD front" data-view="ICE COLD front" loading="lazy" hidden /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-northern-boy">
+                  <div class="x-card__img"><img src="hoodie-northern-boy.jpg" alt="Northern Boy Hoodie, back" data-view="Back" loading="lazy" /><img src="hoodie-northern-boy-front.jpg" alt="Northern Boy Hoodie, N49 Eye front" data-view="N49 front" loading="lazy" hidden /><img src="hoodie-northern-boy-icfront.jpg" alt="Northern Boy Hoodie, ICE COLD front" data-view="ICE COLD front" loading="lazy" hidden /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-santa-storm">
+                  <div class="x-card__img"><img src="hoodie-santa-storm.jpg" alt="Santa Storm Hoodie, back" data-view="Back" loading="lazy" /><img src="hoodie-santa-storm-front.jpg" alt="Santa Storm Hoodie, N49 Eye front" data-view="N49 front" loading="lazy" hidden /><img src="hoodie-santa-storm-icfront.jpg" alt="Santa Storm Hoodie, ICE COLD front" data-view="ICE COLD front" loading="lazy" hidden /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="hoodie-winged-rider">
+                  <div class="x-card__img"><img src="hoodie-winged-rider-640.jpg" alt="Winged Rider Hoodie, back" data-view="Back" loading="lazy" /><img src="hoodie-winged-rider-front-640.jpg" alt="Winged Rider Hoodie, N49 Eye front" data-view="N49 front" loading="lazy" hidden /><img src="hoodie-winged-rider-icfront-640.jpg" alt="Winged Rider Hoodie, ICE COLD front" data-view="ICE COLD front" loading="lazy" hidden /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Sweat Sets" id="cat-sets">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Sweat Sets</h3><p>Hoodie + joggers</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="n49-astro-set">
+                  <div class="x-card__img"><img src="mock-n49-sweatsuit.jpg" alt="N49 Astro Skull Sweatsuit Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="n49-winter-set">
+                  <div class="x-card__img"><img src="mock-n49-winter-set.jpg" alt="N49 Winter Sweatsuit Set, crop hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-ride-the-storm">
+                  <div class="x-card__img"><img src="set-ride-the-storm-640.jpg" alt="Ride The Storm Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-biker-girl">
+                  <div class="x-card__img"><img src="set-biker-girl-640.jpg" alt="Biker Girl Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-ice-cream-truck">
+                  <div class="x-card__img"><img src="set-ice-cream-truck-640.jpg" alt="Ice Cream Truck Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-skeleton-ice">
+                  <div class="x-card__img"><img src="set-skeleton-ice-640.jpg" alt="Skeleton Ice Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-danger-cold-zone">
+                  <div class="x-card__img"><img src="set-danger-cold-zone-640.jpg" alt="Danger Cold Zone Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-n49-northern-lights">
+                  <div class="x-card__img"><img src="set-n49-northern-lights-640.jpg" alt="N49 Northern Lights Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-snow-wolf">
+                  <div class="x-card__img"><img src="set-snow-wolf-640.jpg" alt="Snow Wolf Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-northern-boy">
+                  <div class="x-card__img"><img src="set-northern-boy.jpg" alt="Northern Boy Sweat Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-santa-storm">
+                  <div class="x-card__img"><img src="set-santa-storm.jpg" alt="Santa Storm Sweat Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-winged-rider">
+                  <div class="x-card__img"><img src="set-winged-rider-640.jpg" alt="Winged Rider Set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-frozen-abyss">
+                  <div class="x-card__img"><img src="set-frozen-abyss-640.jpg" alt="Frozen Abyss men's set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-kraken">
+                  <div class="x-card__img"><img src="set-kraken-640.jpg" alt="Kraken men's set, hoodie and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-ufo-cow-women">
+                  <div class="x-card__img"><img src="set-ufo-cow-women-640.jpg" alt="UFO Cow women's set, crop zip and joggers" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="set-praying-ice-women">
+                  <div class="x-card__img"><img src="set-praying-ice-women-640.jpg" alt="Praying Ice women's set" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Tees" id="cat-tees">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Tees</h3></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="praying-ice-tee">
+                  <div class="x-card__img"><img src="mock-praying-tee.jpg" alt="Praying Ice Graphic Tee" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="kraken-ship-tee">
+                  <div class="x-card__img"><img src="mock-kraken-tee.jpg" alt="Kraken Ship Graphic Tee in white" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="ice-cold-soda-tee">
+                  <div class="x-card__img"><img src="soda-tee.jpg" alt="Ice Cold Soda Graphic Tee" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Swim" id="cat-swim">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Swim</h3><p>Women's</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="string-bikini">
+                  <div class="x-card__img"><img src="string-bikini-640.jpg" alt="Ice Cold String Bikini" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="bandeau-bikini">
+                  <div class="x-card__img"><img src="bandeau-bikini-640.jpg" alt="N49 Bandeau Bikini" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="highwaist-bikini">
+                  <div class="x-card__img"><img src="highwaist-bikini-640.jpg" alt="Kraken High-Waist Bikini" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="onepiece">
+                  <div class="x-card__img"><img src="onepiece-black.jpg" alt="Ice Cold One-Piece swimsuit in black" data-color="Black" loading="lazy" /><img src="onepiece-white.jpg" alt="Ice Cold One-Piece swimsuit in white" data-color="White" loading="lazy" hidden /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Hats &amp; Accessories" id="cat-hats">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Hats &amp; Accessories</h3></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="chrome-drip-beanie-socks">
+                  <div class="x-card__img"><img src="mock-beanie-socks.jpg" alt="Chrome Drip Beanie and Crew Socks" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="snapback-n49-eye">
+                  <div class="x-card__img"><img src="snapback-n49-eye-640.jpg" alt="N49 Eye Snapback hat" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="snapback-ice-cold">
+                  <div class="x-card__img"><img src="snapback-ice-cold-640.jpg" alt="Ice Cold Snapback hat" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="bandana-skull">
+                  <div class="x-card__img"><img src="bandana-skull-640.jpg" alt="Skull Bandana" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="gaiter-n49">
+                  <div class="x-card__img"><img src="gaiter-n49-640.jpg" alt="N49 Neck Gaiter" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Underwear &amp; Socks" id="cat-underwear">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Underwear &amp; Socks</h3></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="briefs-ice-cold">
+                  <div class="x-card__img"><img src="briefs-ice-cold-640.jpg" alt="Ice Cold Men's Briefs" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="string-bottom">
+                  <div class="x-card__img"><img src="string-bottom-640.jpg" alt="Ice Cold String Bottom" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="socks-soda">
+                  <div class="x-card__img"><img src="socks-soda-640.jpg" alt="Soda Socks" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Footwear" id="cat-footwear">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Footwear</h3></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="slides">
+                  <div class="x-card__img"><img src="slides-640.jpg" alt="Ice Cold Slides" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="flip-flops"><div class="x-card__img"><img src="flip-flops-640.jpg" alt="Flip Flops" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="hightop-men"><div class="x-card__img"><img src="hightop-men-640.jpg" alt="High-Top Canvas Shoes, men's" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="hightop-women"><div class="x-card__img"><img src="hightop-women-640.jpg" alt="High-Top Canvas Shoes, women's" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Bags" id="cat-bags">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Bags</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="tote-bag">
+                  <div class="x-card__img"><img src="tote-bag-640.jpg" alt="Tote Bag" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="drawstring-bag">
+                  <div class="x-card__img"><img src="drawstring-bag-640.jpg" alt="Drawstring Bag" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="crossbody-bag">
+                  <div class="x-card__img"><img src="crossbody-bag-640.jpg" alt="Crossbody Bag" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="backpack">
+                  <div class="x-card__img"><img src="backpack-640.jpg" alt="Backpack" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="fanny-pack"><div class="x-card__img"><img src="fanny-pack-640.jpg" alt="Fanny Pack" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="duffle-bag"><div class="x-card__img"><img src="duffle-bag-640.jpg" alt="Duffle Bag" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Cups" id="cat-cups">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Cups</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="mug">
+                  <div class="x-card__img"><img src="mug-640.jpg" alt="Black Mug, 11 oz" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+                <article class="x-card" data-id="tumbler">
+                  <div class="x-card__img"><img src="tumbler-640.jpg" alt="Stainless Tumbler, 20 oz" loading="lazy" /></div>
+                  <div class="x-card__body"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Phone &amp; Tech" id="cat-tech">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Phone &amp; Tech</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="iphone-case"><div class="x-card__img"><img src="iphone-case-640.jpg" alt="iPhone Tough Case" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="samsung-case"><div class="x-card__img"><img src="samsung-case-640.jpg" alt="Samsung Tough Case" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="magsafe-case"><div class="x-card__img"><img src="magsafe-case-640.jpg" alt="iPhone MagSafe Case" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="airpods-case"><div class="x-card__img"><img src="airpods-case-640.jpg" alt="AirPods Case" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="laptop-sleeve"><div class="x-card__img"><img src="laptop-sleeve-640.jpg" alt="Laptop Sleeve" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="mouse-pad"><div class="x-card__img"><img src="mouse-pad-640.jpg" alt="Mouse Pad" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="gaming-mouse-pad"><div class="x-card__img"><img src="gaming-mouse-pad-640.jpg" alt="Gaming Mouse Pad" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="desk-mat"><div class="x-card__img"><img src="desk-mat-640.jpg" alt="Desk Mat" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Home" id="cat-home">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Home</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="tapestry"><div class="x-card__img"><img src="tapestry-640.jpg" alt="Wall Tapestry" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="poster"><div class="x-card__img"><img src="poster-640.jpg" alt="Poster" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="canvas"><div class="x-card__img"><img src="canvas-640.jpg" alt="Canvas Print" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="flag"><div class="x-card__img"><img src="flag-640.jpg" alt="Flag" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="throw-blanket"><div class="x-card__img"><img src="throw-blanket-640.jpg" alt="Throw Blanket" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="sherpa-blanket"><div class="x-card__img"><img src="sherpa-blanket-640.jpg" alt="Sherpa Blanket" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="pillow"><div class="x-card__img"><img src="pillow-640.jpg" alt="Pillow" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="shower-curtain"><div class="x-card__img"><img src="shower-curtain-640.jpg" alt="Shower Curtain" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="bath-mat"><div class="x-card__img"><img src="bath-mat-640.jpg" alt="Bath Mat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="area-rug"><div class="x-card__img"><img src="area-rug-640.jpg" alt="Area Rug" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="beach-towel"><div class="x-card__img"><img src="beach-towel-640.jpg" alt="Beach Towel" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="duvet"><div class="x-card__img"><img src="duvet-640.jpg" alt="Duvet Cover" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Hats" id="cat-newhats">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Hats</h3><p>Snapback Collection, plus hats in any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="snap-white-boy"><div class="x-card__img"><img src="snap-white-boy.jpg" alt="White Boy snapback, black with skull ICE COLD logo and green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-scumbag-skull"><div class="x-card__img"><img src="snap-scumbag-skull.jpg" alt="Scumbag Skull snapback, black with green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-nasty-north"><div class="x-card__img"><img src="snap-nasty-north.jpg" alt="Nasty North snapback, navy with UFO logo and green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-cold-blooded"><div class="x-card__img"><img src="snap-cold-blooded.jpg" alt="Cold Blooded snapback, navy with UFO logo and green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-northern-boy"><div class="x-card__img"><img src="snap-northern-boy.jpg" alt="Northern Boy snapback, charcoal and light blue with soda bottle" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-stay-cold"><div class="x-card__img"><img src="snap-stay-cold.jpg" alt="Stay Cold snapback, charcoal and light blue with soda bottle" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-upstate-north"><div class="x-card__img"><img src="snap-upstate-north.jpg" alt="Upstate North snapback, black with skeleton logo" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="snap-scumbag-skeleton"><div class="x-card__img"><img src="snap-scumbag-skeleton.jpg" alt="Scumbag Skeleton snapback, black and grey with skeleton logo" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="bucket-hat"><div class="x-card__img"><img src="bucket-hat-640.jpg" alt="Bucket Hat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="reversible-bucket-hat"><div class="x-card__img"><img src="reversible-bucket-hat-640.jpg" alt="Reversible Bucket Hat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="dad-hat"><div class="x-card__img"><img src="dad-hat-640.jpg" alt="Dad Hat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="trucker-hat"><div class="x-card__img"><img src="trucker-hat-640.jpg" alt="Trucker Hat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="pompom-beanie"><div class="x-card__img"><img src="pompom-beanie-640.jpg" alt="Pom-Pom Beanie" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="aop-beanie"><div class="x-card__img"><img src="aop-beanie-640.jpg" alt="All-Over Beanie" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Small Stuff" id="cat-small">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Small Stuff</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="stickers"><div class="x-card__img"><img src="stickers-640.jpg" alt="Sticker" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="holo-stickers"><div class="x-card__img"><img src="holo-stickers-640.jpg" alt="Holographic Sticker" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="pin-buttons"><div class="x-card__img"><img src="pin-buttons-640.jpg" alt="Pin Button Set" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="patch"><div class="x-card__img"><img src="patch-640.jpg" alt="Embroidered Patch" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+
+            <div class="x-group" data-cat="Drinkware &amp; More" id="cat-more">
+              <div class="x-group__head"><h3 class="x-head x-chrome">Drinkware &amp; More</h3><p>Pick any of 25 designs</p></div>
+              <div class="x-grid">
+                <article class="x-card" data-id="water-bottle"><div class="x-card__img"><img src="water-bottle-640.jpg" alt="Water Bottle" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="can-glass"><div class="x-card__img"><img src="can-glass-640.jpg" alt="Can Glass" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="candle"><div class="x-card__img"><img src="candle-640.jpg" alt="Candle" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="yoga-mat"><div class="x-card__img"><img src="yoga-mat-640.jpg" alt="Yoga Mat" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="pet-bandana"><div class="x-card__img"><img src="pet-bandana-640.jpg" alt="Pet Bandana" loading="lazy" /></div><div class="x-card__body"></div></article>
+                <article class="x-card" data-id="ornament"><div class="x-card__img"><img src="ornament-640.jpg" alt="Acrylic Ornament" loading="lazy" /></div><div class="x-card__body"></div></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="about" data-nav="About">
+          <div class="head">
+            <h2 class="x-h2 x-head">ICE COLD APPAREL</h2>
+          </div>
+          <div class="prose">
+            <p>ICE COLD APPAREL makes bold, art-driven streetwear for anyone who stays cool under pressure. Every design is original.</p>
+            <p>Our second label, <strong>N49</strong>: where the winter grows cold and the people do too.</p>
+          </div>
+        </section>
+
+        <section class="section" id="shipping" data-nav="Shipping">
+          <div class="head">
+            <h2 class="x-h2 x-head">Shipping &amp; Returns</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Shipping</h3>
+              <ul>
+                <li>Ships within 3 to 5 business days</li>
+                <li>Flat $6 US shipping</li>
+                <li>Free shipping on orders $100+</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Returns &amp; exchanges</h3>
+              <p>Unworn items within 14 days. Email us to start a return or exchange.</p>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <p><a class="link" href="mailto:cusetreasures@icloud.com">cusetreasures@icloud.com</a></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p>© 2026 ICE COLD APPAREL · N49</p>
+        <p class="x-secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Secure checkout by PayPal. We never see or store your card details.
+        </p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <div class="x-scrim" id="cart-scrim"></div>
+    <aside class="x-drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
+      <div class="x-drawer__top">
+        <h2 class="x-head x-chrome" id="cart-title">Your Cart</h2>
+        <button class="x-x" type="button" id="cart-close" aria-label="Close cart">×</button>
+      </div>
+      <p class="x-empty" id="cart-empty">Your cart is empty.</p>
+      <ul class="x-lines" id="cart-lines"></ul>
+      <div class="x-sum">
+        <dl>
+          <div><dt>Subtotal</dt><dd id="sum-sub">$0.00</dd></div>
+          <div><dt>Shipping</dt><dd id="sum-ship">$0.00</dd></div>
+          <div class="x-total"><dt>Estimated total</dt><dd id="sum-total">$0.00</dd></div>
+        </dl>
+        <p class="x-freehint" id="free-hint">Free shipping on orders $100+</p>
+        <a class="x-paypal" id="checkout" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="button">Checkout with <b><i>Pay</i><span>Pal</span></b></a>
+        <p class="x-fallback" id="fallback" hidden>PayPal didn't open? Tap this link: <a id="fallback-link" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="x-secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          You pay on paypal.com. We never see your card details.
+        </p>
+      </div>
+    </aside>
+    <dialog class="x-lb" id="lb" aria-labelledby="lb-title">
+      <button class="x-x" type="button" id="lb-close" aria-label="Close preview">×</button>
+      <div class="x-lb__img" id="lb-img"></div>
+      <div class="x-lb__cap">
+        <h2 id="lb-title"></h2>
+        <p id="lb-opts"></p>
+        <p class="x-price" id="lb-price"></p>
+      </div>
+    </dialog>
+    <script src="hark.js"></script>
+    <script>
+      const PAYPAL_EMAIL = "cusetreasures@icloud.com"; // change to the email on your PayPal account
+
+      (function () {
+        "use strict";
+        const SHIP_FLAT = 6;
+        const FREE_OVER = 100;
+        const MAX_QTY = 10;
+        const ADULT = ["S", "M", "L", "XL", "2XL", "3XL"];
+        const WOMEN = ["XS", "S", "M", "L", "XL"];
+        const S_2XL = ["S", "M", "L", "XL", "2XL"];
+        const XS_3XL = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
+        const XXS_6XL = ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
+        const SML = ["S", "M", "L"];
+        const DESIGNS = ["Ice Cold Chrome", "N49 Eye", "Kraken Ship", "N49 UFO Roadside", "UFO Cow", "Frozen Abyss", "Freeze The World", "EXP-N49", "Ice Machine", "N49 Astro Skull", "N49 Winter", "Praying Ice", "Skull Logo Banner", "Soda Bottle", "Ride The Storm", "Biker Girl", "Ice Cream Truck", "Skeleton Ice", "Danger Cold Zone", "N49 Northern Lights", "Ice Cold Soda", "Snow Wolf", "Winged Rider", "Northern Boy", "Santa Storm"];
+
+        // Option builders. Each product's `opts` lists its dropdowns in order.
+        const C = (...v) => ({ label: "Color", ph: "Choose color", values: v });
+        const Z = (v) => ({ label: "Size", ph: "Choose size", values: v });
+        const M = (v) => ({ label: "Model", ph: "Choose model", values: v });
+        const D = { label: "Design", ph: "Pick your design", values: DESIGNS };
+        const DDEF = (def) => ({ ...D, def });
+        const TEE = ["Black", "White", "Sport Grey", "Ash", "Sand", "Navy", "Light Blue", "Charcoal"];
+        const ZIP = ["Black", "Navy", "Charcoal Heather", "Heather Grey", "White", "Red", "Burgundy", "Oatmeal Heather"];
+        const SNAP = ["Black", "White", "Navy", "Red", "Heather Grey", "Green Camo", "Dark Grey", "Black/Silver"];
+        const CROP = ["Black", "Storm", "Military Green", "Peach"];
+        const LOGO = { label: "Front logo", values: ["N49 front", "ICE COLD front"], show: { "N49 front": "N49 Eye", "ICE COLD front": "ICE COLD" }, def: "N49 front" };
+        const AOP = ["Black base", "White base"];
+        const IPHONES = ["iPhone 13", "iPhone 13 Pro", "iPhone 14", "iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max"];
+        const GALAXY = ["Galaxy S22", "Galaxy S23", "Galaxy S23 Ultra", "Galaxy S24", "Galaxy S24 Ultra"];
+        const HOODIE = (name, design) => ({ name, cat: "Hoodies", who: "Unisex", price: 55, isNew: true, studio: { style: "hoodie", design }, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] });
+        const SET = (name, design) => ({ name, cat: "Sweat Sets", who: "Unisex", price: 85, isNew: true, studio: { style: "set", design }, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] });
+        const CARRY = (name, cat, price, colors, ...extra) => ({ name, cat, price, isNew: true, opts: [D, C(...colors), ...extra] });
+        const ONESIZE = { label: "Size", values: ["One size (adjustable)"], def: "One size (adjustable)" };
+        const SNAPC = (name, look) => ({ name: name + " Snapback", cat: "Hats", who: "Snapback Collection", price: 35, isNew: true, note: "Embroidered · " + look + ". One size, adjustable snap.", opts: [ONESIZE] });
+        const CLOTHING = ["Hoodies", "Sweat Sets", "Tees", "Swim", "Underwear & Socks"];
+
+        // The only source of prices. Never read from the DOM or user input.
+        const RAW = {
+          "chrome-drip-hoodie": { name: "ICE COLD Chrome Drip Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 55, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
+          "frozen-abyss-hoodie": { name: "Frozen Abyss Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 55, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
+          "exp-n49-zip": { name: "EXP-N49 Classified Zip Hoodie", cat: "Hoodies", who: "Men", price: 65, opts: [C(...ZIP), Z(ADULT)] },
+          "freeze-world-zip": { name: "Freeze The World Zip Hoodie", cat: "Hoodies", who: "Men", price: 65, opts: [C(...ZIP), Z(ADULT)] },
+          "n49-astro-set": { name: "N49 Astro Skull Sweatsuit Set (hoodie + joggers)", cat: "Sweat Sets", who: "Men", price: 90, opts: [C("Black", "Navy", "Heather Grey"), Z(ADULT)] },
+          "ice-machine-bomber": { name: "Ice Machine Bomber Jacket", cat: "Hoodies", who: "Unisex", price: 95, opts: [C("Black"), Z(ADULT)] },
+          "n49-eye-crop-zip": { name: "N49 Eye Cropped Zip Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C("Black", "Bone", "Coffee", "Matcha"), Z(WOMEN)] },
+          "n49-ufo-crop": { name: "N49 Roadside UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C(...CROP), Z(S_2XL)] },
+          "ice-cold-ufo-crop": { name: "Ice Cold UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C(...CROP), Z(S_2XL)] },
+          "n49-winter-set": { name: "N49 Winter Sweatsuit Set (crop hoodie + joggers)", cat: "Sweat Sets", who: "Women", price: 85, opts: [C("Black", "Storm"), Z(S_2XL)] },
+          "praying-ice-tee": { name: "Praying Ice Graphic Tee", cat: "Tees", who: "Unisex", price: 32, opts: [C(...TEE), Z(ADULT)] },
+          "kraken-ship-tee": { name: "Kraken Ship Graphic Tee", cat: "Tees", who: "Unisex", price: 30, opts: [C(...TEE), Z(ADULT)] },
+          "ice-cold-soda-tee": { name: "Ice Cold Soda Graphic Tee", cat: "Tees", who: "Unisex", price: 30, opts: [C(...TEE), Z(ADULT)] },
+          "chrome-drip-beanie-socks": {
+            name: "Chrome Drip Beanie & Socks", cat: "Hats & Accessories",
+            opts: [{ label: "Option", ph: "Choose", values: ["Beanie only", "Crew Socks only", "Beanie + Socks combo"], prices: { "Beanie only": 25, "Crew Socks only": 18, "Beanie + Socks combo": 35 } }, C("Black", "Heather Grey", "White", "Navy", "Dark Grey", "Red", "Olive", "Baby Pink")],
+          },
+
+          // New drop
+          "hoodie-ride-the-storm": HOODIE("Ride The Storm Hoodie", "ride-the-storm"),
+          "hoodie-biker-girl": HOODIE("Biker Girl Hoodie", "biker-girl"),
+          "hoodie-ice-cream-truck": HOODIE("Ice Cream Truck Hoodie", "ice-cream-truck"),
+          "hoodie-skeleton-ice": HOODIE("Skeleton Ice Hoodie", "skeleton-ice"),
+          "hoodie-danger-cold-zone": HOODIE("Danger Cold Zone Hoodie", "danger-cold-zone"),
+          "hoodie-n49-northern-lights": HOODIE("N49 Northern Lights Hoodie", "n49-winter-wide"),
+          "hoodie-snow-wolf": HOODIE("Snow Wolf Hoodie", "snow-wolf"),
+          "hoodie-winged-rider": HOODIE("Winged Rider Hoodie", "winged-rider"),
+          "hoodie-northern-boy": HOODIE("Northern Boy Hoodie", "northern-boy"),
+          "hoodie-santa-storm": HOODIE("Santa Storm Hoodie", "santa-storm"),
+          "set-northern-boy": SET("Northern Boy Sweat Set", "northern-boy"),
+          "set-santa-storm": SET("Santa Storm Sweat Set", "santa-storm"),
+          "set-ride-the-storm": SET("Ride The Storm Set", "ride-the-storm"),
+          "set-biker-girl": SET("Biker Girl Set", "biker-girl"),
+          "set-ice-cream-truck": SET("Ice Cream Truck Set", "ice-cream-truck"),
+          "set-skeleton-ice": SET("Skeleton Ice Set", "skeleton-ice"),
+          "set-danger-cold-zone": SET("Danger Cold Zone Set", "danger-cold-zone"),
+          "set-n49-northern-lights": SET("N49 Northern Lights Set", "n49-winter-wide"),
+          "set-snow-wolf": SET("Snow Wolf Set", "snow-wolf"),
+          "set-winged-rider": SET("Winged Rider Set", "winged-rider"),
+          "set-frozen-abyss": { name: "Frozen Abyss Men's Set", cat: "Sweat Sets", who: "Men", price: 95, isNew: true, opts: [C("Black", "White"), Z(ADULT)] },
+          "set-kraken": { name: "Kraken Men's Set", cat: "Sweat Sets", who: "Men", price: 80, isNew: true, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] },
+          "set-ufo-cow-women": { name: "UFO Cow Women's Set", cat: "Sweat Sets", who: "Women", price: 90, isNew: true, note: "Design prints on the back of the crop zip.", opts: [C("Black"), Z(XS_3XL)] },
+          "set-praying-ice-women": { name: "Praying Ice Women's Set", cat: "Sweat Sets", who: "Women", price: 100, isNew: true, opts: [C("Pepper", "Ivory", "Blue Jean", "Hydrangea", "Peachy"), Z(S_2XL)] },
+          "string-bikini": { name: "Ice Cold String Bikini", cat: "Swim", who: "Women", price: 48, isNew: true, opts: [C("Black", "Pink", "Icy Blue"), Z(XXS_6XL)] },
+          "bandeau-bikini": { name: "N49 Bandeau Bikini", cat: "Swim", who: "Women", price: 50, isNew: true, opts: [C("Black", "White", "Lavender"), Z(XXS_6XL)] },
+          "highwaist-bikini": { name: "Kraken High-Waist Bikini", cat: "Swim", who: "Women", price: 55, isNew: true, opts: [C("Black", "Navy"), Z(XS_3XL)] },
+          "onepiece": { name: "Ice Cold One-Piece", cat: "Swim", who: "Women", price: 48, isNew: true, opts: [C("Black", "White"), Z(XS_3XL)] },
+          "snapback-n49-eye": { name: "N49 Eye Snapback", cat: "Hats & Accessories", who: "One size", price: 35, isNew: true, opts: [DDEF("N49 Eye"), C(...SNAP)] },
+          "snapback-ice-cold": { name: "Ice Cold Snapback", cat: "Hats & Accessories", who: "One size", price: 35, isNew: true, opts: [DDEF("Ice Cold Chrome"), C(...SNAP)] },
+          "bandana-skull": { name: "Skull Bandana", cat: "Hats & Accessories", price: 20, isNew: true, opts: [C("Black", "Icy Blue", "Red", "White"), Z(SML)] },
+          "gaiter-n49": { name: "N49 Neck Gaiter", cat: "Hats & Accessories", who: "One size", price: 20, isNew: true, opts: [C("Black", "Icy Blue", "Grey")] },
+          "briefs-ice-cold": { name: "Ice Cold Men's Briefs", cat: "Underwear & Socks", who: "Men", price: 35, isNew: true, opts: [C("Black", "Navy", "Icy Blue"), Z(XS_3XL)] },
+          "string-bottom": { name: "Ice Cold String Bottom", cat: "Underwear & Socks", who: "Women", price: 25, isNew: true, opts: [C("Black", "Pink", "Icy Blue", "Red"), Z(XXS_6XL)] },
+          "socks-soda": { name: "Soda Socks", cat: "Underwear & Socks", who: "Unisex", price: 16, isNew: true, opts: [C("Black", "White", "Icy Blue"), Z(SML)] },
+          "slides": {
+            name: "Ice Cold Slides", cat: "Footwear", who: "Women's & Men's", price: 50, isNew: true,
+            opts: [C("Black", "White"), { label: "Size", ph: "Choose size", groups: [
+              { label: "Women's", values: ["5.5", "6.5", "7.5", "8.5", "9.5", "10.5", "11.5"] },
+              { label: "Men's", values: ["6.5", "7.5", "8.5", "9.5", "10.5", "11.5", "12.5"] },
+            ] }],
+          },
+          "tote-bag": CARRY("Tote Bag", "Bags", 35, ["Black", "Natural"]),
+          "drawstring-bag": CARRY("Drawstring Bag", "Bags", 30, AOP),
+          "crossbody-bag": CARRY("Crossbody Bag", "Bags", 45, AOP),
+          "backpack": CARRY("Backpack", "Bags", 65, AOP),
+          "fanny-pack": CARRY("Fanny Pack", "Bags", 45, AOP),
+          "duffle-bag": CARRY("Duffle Bag", "Bags", 110, AOP),
+          "mug": CARRY("Black Mug 11 oz", "Cups", 20, ["Black", "Black with white inside"]),
+          "tumbler": CARRY("Stainless Tumbler 20 oz", "Cups", 38, ["Black", "White", "Stainless"]),
+
+          "iphone-case": CARRY("iPhone Tough Case", "Phone & Tech", 30, AOP, M(IPHONES)),
+          "samsung-case": CARRY("Samsung Tough Case", "Phone & Tech", 30, AOP, M(GALAXY)),
+          "magsafe-case": CARRY("iPhone MagSafe Case", "Phone & Tech", 35, AOP, M(IPHONES)),
+          "airpods-case": CARRY("AirPods Case", "Phone & Tech", 22, AOP, M(["AirPods", "AirPods Pro"])),
+          "laptop-sleeve": CARRY("Laptop Sleeve", "Phone & Tech", 40, AOP, Z(["13 in", "15 in"])),
+          "mouse-pad": CARRY("Mouse Pad", "Phone & Tech", 18, AOP),
+          "gaming-mouse-pad": CARRY("Gaming Mouse Pad", "Phone & Tech", 28, AOP),
+          "desk-mat": CARRY("Desk Mat", "Phone & Tech", 25, AOP),
+
+          "tapestry": CARRY("Wall Tapestry", "Home", 40, AOP),
+          "poster": CARRY("Poster", "Home", 20, AOP),
+          "canvas": CARRY("Canvas Print", "Home", 45, AOP),
+          "flag": CARRY("Flag", "Home", 40, AOP),
+          "throw-blanket": CARRY("Throw Blanket", "Home", 55, AOP),
+          "sherpa-blanket": CARRY("Sherpa Blanket", "Home", 65, AOP),
+          "pillow": CARRY("Pillow", "Home", 32, AOP),
+          "shower-curtain": CARRY("Shower Curtain", "Home", 65, AOP),
+          "bath-mat": CARRY("Bath Mat", "Home", 35, AOP),
+          "area-rug": CARRY("Area Rug", "Home", 60, AOP),
+          "beach-towel": CARRY("Beach Towel", "Home", 50, AOP),
+          "duvet": CARRY("Duvet Cover", "Home", 130, AOP),
+
+          "snap-white-boy": SNAPC("White Boy", "Black, skull ICE COLD logo, green under-brim"),
+          "snap-scumbag-skull": SNAPC("Scumbag Skull", "Black, green under-brim"),
+          "snap-nasty-north": SNAPC("Nasty North", "Navy, UFO logo, green under-brim"),
+          "snap-cold-blooded": SNAPC("Cold Blooded", "Navy, UFO logo, green under-brim"),
+          "snap-northern-boy": SNAPC("Northern Boy", "Charcoal/light blue, soda bottle"),
+          "snap-stay-cold": SNAPC("Stay Cold", "Charcoal/light blue, soda bottle"),
+          "snap-upstate-north": SNAPC("Upstate North", "Black, skeleton logo"),
+          "snap-scumbag-skeleton": SNAPC("Scumbag Skeleton", "Black/grey, skeleton logo"),
+          "bucket-hat": { ...CARRY("Bucket Hat", "Hats", 32, ["Black", "Navy", "White"]), note: "Solid hat with your design embroidered." },
+          "reversible-bucket-hat": CARRY("Reversible Bucket Hat", "Hats", 45, AOP),
+          "dad-hat": CARRY("Dad Hat", "Hats", 30, ["Black", "Navy", "Khaki", "White", "Stone", "Dark Grey", "Green Camo", "Light Blue"]),
+          "trucker-hat": CARRY("Trucker Hat", "Hats", 30, ["Black", "Black/White", "Navy/White", "Charcoal/Black", "Heather Grey/White", "White", "Navy", "Red"]),
+          "pompom-beanie": CARRY("Pom-Pom Beanie", "Hats", 28, ["Black", "French Navy", "Graphite Grey", "White", "Burgundy", "Moss Green"]),
+          "aop-beanie": CARRY("All-Over Beanie", "Hats", 28, AOP),
+
+          "stickers": CARRY("Sticker", "Small Stuff", 5, ["White border", "Clear"]),
+          "holo-stickers": CARRY("Holographic Sticker", "Small Stuff", 7, ["Holographic"]),
+          "pin-buttons": CARRY("Pin Button Set", "Small Stuff", 15, AOP),
+          "patch": CARRY("Embroidered Patch", "Small Stuff", 15, ["Black border", "White border"]),
+
+          "flip-flops": CARRY("Flip Flops", "Footwear", 30, ["Black straps", "White straps"], Z(["S", "M", "L", "XL"])),
+          "hightop-men": CARRY("High-Top Canvas Shoes Men", "Footwear", 75, ["Black sole", "White sole"], Z(["Men's 6", "Men's 7", "Men's 8", "Men's 9", "Men's 10", "Men's 11", "Men's 12", "Men's 13", "Men's 14"])),
+          "hightop-women": CARRY("High-Top Canvas Shoes Women", "Footwear", 75, ["Black sole", "White sole"], Z(["Women's 5.5", "Women's 6.5", "Women's 7.5", "Women's 8.5", "Women's 9.5", "Women's 10.5", "Women's 11.5", "Women's 12"])),
+
+          "water-bottle": CARRY("Water Bottle", "Drinkware & More", 40, ["Black", "White", "Stainless"]),
+          "can-glass": CARRY("Can Glass", "Drinkware & More", 22, ["Clear", "Frosted"]),
+          "candle": CARRY("Candle", "Drinkware & More", 28, ["Amber jar", "Clear jar"]),
+          "yoga-mat": CARRY("Yoga Mat", "Drinkware & More", 70, AOP),
+          "pet-bandana": CARRY("Pet Bandana", "Drinkware & More", 25, AOP, Z(["S", "M", "L"])),
+          "ornament": CARRY("Acrylic Ornament", "Drinkware & More", 15, AOP),
+        };
+        // Every piece of clothing gets the front-logo pick right after its color.
+        Object.values(RAW).forEach((p) => {
+          if (!CLOTHING.includes(p.cat)) return;
+          const ci = p.opts.findIndex((o) => o.label === "Color");
+          p.opts.splice(ci + 1, 0, LOGO);
+        });
+        const PRODUCTS = Object.freeze(RAW);
+
+        const money = (n) => "$" + n.toFixed(2);
+        const clampQty = (q) => { q = Math.floor(Number(q)); return Number.isFinite(q) ? Math.min(MAX_QTY, Math.max(1, q)) : 1; };
+        const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+        const allowed = (o) => (o.groups ? o.groups.flatMap((g) => g.values.map((v) => g.label + " " + v)) : o.values);
+        const minPrice = (p) => { const o = p.opts.find((x) => x.prices); return o ? Math.min(...Object.values(o.prices)) : p.price; };
+        const lineName = (p, choice) => [p.name, ...choice].join(" - ");
+
+        // Christmas sale: 20% off everything through the end of Dec 25, 2026 (visitor's local time).
+        const SALE_END = new Date(2026, 11, 25, 23, 59, 59, 999);
+        const SALE_ON = Date.now() <= SALE_END.getTime();
+        const sale = (n) => (SALE_ON ? Math.round(n * 80) / 100 : n);
+        document.querySelectorAll("[data-sale]").forEach((e) => { e.hidden = !SALE_ON; });
+        // Writes a price into an element: the regular price struck through and the sale price while the sale runs.
+        function showPrice(node, base, from) {
+          node.replaceChildren();
+          if (from) node.append("From ");
+          if (SALE_ON) {
+            const s = el("s", null, money(base));
+            s.setAttribute("aria-label", "was " + money(base));
+            node.append(s, " ", el("span", "x-saleprice", money(sale(base))));
+          } else node.append(money(base));
+        }
+
+        // Returns the trusted unit price (sale applied) for a product + choices, or null when any choice is not allowed.
+        function priceFor(id, choice) {
+          const b = basePrice(id, choice);
+          return b == null ? null : sale(b);
+        }
+        function basePrice(id, choice) {
+          const p = Object.prototype.hasOwnProperty.call(PRODUCTS, id) ? PRODUCTS[id] : null;
+          if (!p || !Array.isArray(choice) || choice.length !== p.opts.length) return null;
+          let price = p.price;
+          for (let i = 0; i < p.opts.length; i++) {
+            const o = p.opts[i];
+            if (!allowed(o).includes(choice[i])) return null;
+            if (o.prices) price = o.prices[choice[i]];
+          }
+          return typeof price === "number" ? price : null;
+        }
+
+        /* ---------- Lightbox ---------- */
+        const lb = document.getElementById("lb");
+        function openLightbox(card, p, sels) {
+          const shownImg = card.querySelector(".x-card__img img:not([hidden])");
+          const box = document.getElementById("lb-img");
+          box.replaceChildren();
+          if (shownImg) {
+            const im = shownImg.cloneNode(true);
+            im.removeAttribute("loading");
+            im.hidden = false;
+            box.append(im);
+          }
+          document.getElementById("lb-title").textContent = p.name;
+          const parts = p.opts.map((o, i) => {
+            const v = sels[i].value;
+            return o.label + ": " + (v ? (o.show && o.show[v]) || v : "not picked");
+          });
+          document.getElementById("lb-opts").textContent = parts.join(" · ");
+          const pr = basePrice(card.dataset.id, sels.map((s) => s.value));
+          const hasTiers = p.opts.some((o) => o.prices);
+          showPrice(document.getElementById("lb-price"), pr != null ? pr : hasTiers ? minPrice(p) : p.price, pr == null && hasTiers);
+          if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+        }
+        const closeLb = () => { if (typeof lb.close === "function") lb.close(); else lb.removeAttribute("open"); };
+        document.getElementById("lb-close").addEventListener("click", closeLb);
+        lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+        /* ---------- Product cards ---------- */
+        let openStudio = () => {};
+        document.querySelectorAll(".x-card").forEach((card) => {
+          const id = card.dataset.id;
+          const p = PRODUCTS[id];
+          if (!p) { card.remove(); return; }
+          const stage = card.querySelector(".x-card__img");
+          if (p.isNew) stage.append(el("span", "x-new", "New Drop"));
+          const zoom = el("button", "x-zoom");
+          zoom.type = "button";
+          zoom.setAttribute("aria-label", "Enlarge photo of " + p.name);
+          zoom.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8v6M8 11h6"/></svg>';
+          stage.append(zoom);
+          const views = [...stage.querySelectorAll("img[data-view]")];
+          const body = card.querySelector(".x-card__body");
+          if (p.who) body.append(el("p", "x-tag", p.who));
+          body.append(el("h3", null, p.name));
+          const price = el("p", "x-price");
+          const tiered = p.opts.some((o) => o.prices);
+          showPrice(price, tiered ? minPrice(p) : p.price, tiered);
+          body.append(price);
+          const colorImgs = [...stage.querySelectorAll("img[data-color]")];
+          const showColor = (c) => {
+            if (!colorImgs.some((im) => im.dataset.color === c)) return;
+            colorImgs.forEach((im) => { im.hidden = im.dataset.color !== c; });
+          };
+          if (p.note) body.append(el("p", "x-note", p.note));
+
+          let viewBtns = [];
+          const showView = (name) => {
+            if (!views.some((im) => im.dataset.view === name)) return;
+            views.forEach((im) => { im.hidden = im.dataset.view !== name; });
+            viewBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
+          };
+          if (views.length > 1) {
+            const vr = el("div", "x-views");
+            vr.setAttribute("role", "group");
+            vr.setAttribute("aria-label", "Photo view");
+            viewBtns = views.map((im, i) => {
+              const b = el("button", null, LOGO.show[im.dataset.view] || im.dataset.view);
+              b.type = "button";
+              b.dataset.view = im.dataset.view;
+              b.setAttribute("aria-pressed", String(i === 0));
+              b.addEventListener("click", () => showView(im.dataset.view));
+              vr.append(b);
+              return b;
+            });
+            body.append(vr);
+          }
+
+          const row = el("div", "x-row");
+          const sels = p.opts.map((o, i) => {
+            const lab = el("label", i < p.opts.length - 1 ? "x-wide" : null);
+            lab.append(el("span", null, o.label));
+            const sel = el("select");
+            if (!o.def) {
+              const ph = el("option", null, o.ph);
+              ph.value = "";
+              sel.append(ph);
+            }
+            const addOpt = (parent, value, text) => { const op = el("option", null, text); op.value = value; parent.append(op); };
+            if (o.groups) o.groups.forEach((g) => {
+              const og = el("optgroup"); og.label = g.label;
+              g.values.forEach((v) => addOpt(og, g.label + " " + v, g.label + " " + v));
+              sel.append(og);
+            });
+            else o.values.forEach((v) => addOpt(sel, v, o.prices ? v + " · " + money(o.prices[v]) : (o.show && o.show[v]) || v));
+            if (o.def) sel.value = o.def;
+            if (o === LOGO) sel.addEventListener("change", () => showView(sel.value));
+            if (o.label === "Color" && colorImgs.length) sel.addEventListener("change", () => showColor(sel.value || colorImgs[0].dataset.color));
+            lab.append(sel);
+            row.append(lab);
+            if (o.prices) sel.addEventListener("change", () => {
+              if (o.prices[sel.value] != null) showPrice(price, o.prices[sel.value], false);
+              else showPrice(price, minPrice(p), true);
+            });
+            return sel;
+          });
+
+          const qLab = el("label");
+          qLab.append(el("span", null, "Qty"));
+          const qty = el("select");
+          for (let i = 1; i <= MAX_QTY; i++) { const o = el("option", null, String(i)); o.value = String(i); qty.append(o); }
+          qLab.append(qty);
+          row.append(qLab);
+
+          const add = el("button", "x-cta", "Add to Cart");
+          add.type = "button";
+          const pv = el("button", "x-ghost", "Preview");
+          pv.type = "button";
+          pv.setAttribute("aria-label", (p.studio ? "Preview " + p.name + " in the studio" : "Preview " + p.name));
+          const btns = el("div", "x-btns");
+          btns.append(pv, add);
+          const msg = el("p", "x-msg");
+          msg.setAttribute("aria-live", "polite");
+          body.append(row, btns, msg);
+          zoom.addEventListener("click", () => openLightbox(card, p, sels));
+          pv.addEventListener("click", () => {
+            if (p.studio) openStudio(p.studio.style, p.studio.design, sels[0].value, sels[1].value, sels[2].value);
+            else openLightbox(card, p, sels);
+          });
+
+          add.addEventListener("click", () => {
+            const missing = sels.findIndex((s) => !s.value);
+            const choice = sels.map((s) => s.value);
+            if (missing >= 0 || priceFor(id, choice) == null) {
+              const i = missing >= 0 ? missing : 0;
+              msg.dataset.err = "";
+              msg.textContent = "Pick a " + p.opts[i].label.toLowerCase() + " first.";
+              sels[i].focus();
+              return;
+            }
+            delete msg.dataset.err;
+            const n = addToCart(id, choice, clampQty(qty.value));
+            msg.textContent = n > 0 ? "Added to cart." : "Max " + MAX_QTY + " per item.";
+          });
+        });
+
+        /* ---------- Filters ---------- */
+        const CATS = ["All", "Hoodies", "Sweat Sets", "Tees", "Swim", "Hats & Accessories", "Underwear & Socks", "Footwear", "Bags", "Cups", "Phone & Tech", "Home", "Hats", "Small Stuff", "Drinkware & More"];
+        const cards = document.querySelectorAll(".x-card");
+        const nNew = [...cards].filter((c) => PRODUCTS[c.dataset.id] && PRODUCTS[c.dataset.id].isNew).length;
+        document.getElementById("drop-count").textContent = cards.length + " pieces, " + nNew + " of them new.";
+        const shown = document.getElementById("shown");
+        const filterBtns = document.querySelectorAll(".x-filter");
+        function applyFilter(f) {
+          if (!CATS.includes(f)) f = "All";
+          let n = 0;
+          document.querySelectorAll(".x-group").forEach((g) => {
+            const on = f === "All" || g.dataset.cat === f;
+            g.classList.toggle("x-hide", !on);
+            if (on) n += g.querySelectorAll(".x-card").length;
+          });
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+          shown.textContent = f === "All" ? "Showing all " + n + " items" : "Showing " + n + " " + f + " item" + (n === 1 ? "" : "s");
+        }
+        document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+        applyFilter("All");
+
+        /* ---------- Cart (in memory only) ---------- */
+        const cart = []; // { id, choice, qty }
+        const $ = (id) => document.getElementById(id);
+        const drawer = $("cart"), scrim = $("cart-scrim"), openBtn = $("cart-open");
+        const checkout = $("checkout"), fallback = $("fallback"), fallbackLink = $("fallback-link");
+
+        function addToCart(id, choice, qty) {
+          if (priceFor(id, choice) == null) return 0;
+          const key = JSON.stringify(choice);
+          let line = cart.find((l) => l.id === id && JSON.stringify(l.choice) === key);
+          if (!line) { line = { id, choice, qty: 0 }; cart.push(line); }
+          const before = line.qty;
+          line.qty = Math.min(MAX_QTY, before + clampQty(qty));
+          render();
+          return line.qty - before;
+        }
+
+        function totals() {
+          const sub = cart.reduce((s, l) => s + priceFor(l.id, l.choice) * l.qty, 0);
+          const ship = cart.length === 0 || sub >= FREE_OVER ? 0 : SHIP_FLAT;
+          return { sub, ship, total: sub + ship };
+        }
+
+        function render() {
+          const list = $("cart-lines");
+          list.replaceChildren();
+          cart.forEach((l, i) => {
+            const p = PRODUCTS[l.id];
+            const li = el("li", "x-line");
+            const info = el("div");
+            info.append(el("p", "x-line__name", p.name), el("p", "x-line__opt", l.choice.join(" · ") + " · " + money(priceFor(l.id, l.choice)) + " each"));
+            const ctrl = el("div", "x-line__ctrl");
+            const minus = el("button", "x-step", "−");
+            minus.type = "button"; minus.setAttribute("aria-label", "Decrease quantity of " + p.name); minus.disabled = l.qty <= 1;
+            const val = el("span", "x-qtyval", String(l.qty));
+            const plus = el("button", "x-step", "+");
+            plus.type = "button"; plus.setAttribute("aria-label", "Increase quantity of " + p.name); plus.disabled = l.qty >= MAX_QTY;
+            const rm = el("button", "x-remove", "Remove");
+            rm.type = "button"; rm.setAttribute("aria-label", "Remove " + p.name + " from cart");
+            minus.addEventListener("click", () => { l.qty = clampQty(l.qty - 1); render(); });
+            plus.addEventListener("click", () => { l.qty = clampQty(l.qty + 1); render(); });
+            rm.addEventListener("click", () => { cart.splice(i, 1); render(); $("cart-close").focus(); });
+            ctrl.append(minus, val, plus, rm);
+            li.append(info, el("p", "x-line__price", money(priceFor(l.id, l.choice) * l.qty)), ctrl);
+            list.append(li);
+          });
+
+          const t = totals();
+          const count = cart.reduce((s, l) => s + l.qty, 0);
+          $("sum-sub").textContent = money(t.sub);
+          $("sum-ship").textContent = cart.length === 0 ? money(0) : t.ship === 0 ? "FREE" : money(t.ship);
+          $("sum-total").textContent = money(t.total);
+          $("free-hint").textContent = cart.length && t.sub < FREE_OVER
+            ? "Add " + money(FREE_OVER - t.sub) + " more for free shipping."
+            : cart.length ? "You've got free shipping." : "Free shipping on orders $100+";
+          $("cart-empty").hidden = cart.length > 0;
+          const c = $("cart-count");
+          c.textContent = String(count);
+          if (count) delete c.dataset.zero; else c.dataset.zero = "";
+          openBtn.setAttribute("aria-label", "Open cart, " + count + " item" + (count === 1 ? "" : "s"));
+          checkout.setAttribute("aria-disabled", String(cart.length === 0));
+          if (cart.length) checkout.href = paypalUrl(); else checkout.removeAttribute("href");
+          fallback.hidden = true;
+        }
+
+        function paypalUrl() {
+          const t = totals();
+          const parts = [
+            ["cmd", "_cart"], ["upload", "1"], ["business", PAYPAL_EMAIL],
+            ["currency_code", "USD"], ["no_shipping", "2"],
+          ];
+          cart.forEach((l, i) => {
+            const n = i + 1, p = PRODUCTS[l.id];
+            parts.push(
+              ["item_name_" + n, lineName(p, l.choice) + (SALE_ON ? " (Xmas 20% off)" : "")],
+              ["amount_" + n, priceFor(l.id, l.choice).toFixed(2)],
+              ["quantity_" + n, String(clampQty(l.qty))]
+            );
+            if (n === 1) parts.push(["shipping_1", t.ship.toFixed(2)]);
+          });
+          return "https://www.paypal.com/cgi-bin/webscr?" + parts.map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
+        }
+
+        checkout.addEventListener("click", (e) => {
+          if (!cart.length) {
+            e.preventDefault();
+            $("free-hint").textContent = "Your cart is empty. Add something from the shop to check out.";
+            return;
+          }
+          const url = paypalUrl();
+          checkout.href = url; // the link's own navigation opens PayPal in a new tab
+          fallbackLink.href = url;
+          fallbackLink.textContent = url;
+          setTimeout(() => { fallback.hidden = false; }, 600);
+        });
+        checkout.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); checkout.click(); } });
+
+        /* ---------- Drawer ---------- */
+        function openCart() {
+          drawer.inert = false;
+          drawer.classList.add("is-open");
+          scrim.classList.add("is-open");
+          openBtn.setAttribute("aria-expanded", "true");
+          $("cart-close").focus();
+        }
+        function closeCart() {
+          drawer.classList.remove("is-open");
+          scrim.classList.remove("is-open");
+          drawer.inert = true;
+          openBtn.setAttribute("aria-expanded", "false");
+          openBtn.focus();
+        }
+        openBtn.addEventListener("click", openCart);
+        $("cart-close").addEventListener("click", closeCart);
+        scrim.addEventListener("click", closeCart);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) closeCart(); });
+
+        /* ---------- Design Your Fit studio ---------- */
+        const SD = {
+          "ride-the-storm": { n: "Ride The Storm", id: "ride-the-storm", hype: "Chase the weather." },
+          "biker-girl": { n: "Biker Girl", id: "biker-girl", hype: "Full throttle at zero degrees." },
+          "ice-cream-truck": { n: "Ice Cream Truck", id: "ice-cream-truck", hype: "Served ice cold." },
+          "skeleton-ice": { n: "Skeleton Ice", id: "skeleton-ice", hype: "Cold to the bone." },
+          "danger-cold-zone": { n: "Danger Cold Zone", id: "danger-cold-zone", hype: "Enter at your own risk." },
+          "n49-winter-wide": { n: "N49 Northern Lights", id: "n49-northern-lights", hype: "Where the winter grows cold." },
+          "snow-wolf": { n: "Snow Wolf", id: "snow-wolf", hype: "Run with the pack." },
+          "winged-rider": { n: "Winged Rider", id: "winged-rider", hype: "Built for the cold." },
+          "northern-boy": { n: "Northern Boy", id: "northern-boy", hype: "Stay cold.", line: "frozen from the mountains down." },
+          "santa-storm": { n: "Santa Storm", id: "santa-storm", hype: "Ride the storm.", line: "sled's gassed, cigar's lit." },
+        };
+        const SCOL = { black: "Black", navy: "Navy", "heather-grey": "Heather Grey" };
+        const COLKEY = { Black: "black", Navy: "navy", "Heather Grey": "heather-grey" };
+        const SLOGO = { n49: "N49 front", icecold: "ICE COLD front" };
+        const LOGOKEY = { "N49 front": "n49", "ICE COLD front": "icecold" };
+        const form = $("studio-form");
+        const layers = [...$("stage").querySelectorAll("img[data-k]")];
+        const pick = (name) => { const r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; };
+        const setPick = (name, value) => { const r = form.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (r) r.checked = true; };
+        const studioId = () => (pick("style") === "set" ? "set-" : "hoodie-") + SD[pick("design")].id;
+        const studioChoice = () => [SCOL[pick("color")], SLOGO[pick("logo")], pick("size")];
+
+        function updateStudio() {
+          const style = pick("style"), d = SD[pick("design")] ? pick("design") : "winged-rider";
+          const color = pick("color") || "black", logo = pick("logo") || "n49", view = pick("view") || "back";
+          const hoodie = style !== "set";
+          const on = new Set(
+            !hoodie ? ["jg-" + color, "st-" + d, "hip"]
+            : view === "front" ? ["hf-" + color, "fl-" + logo]
+            : ["hb-" + color, "bk-" + d, "lowerback"]
+          );
+          layers.forEach((im) => { im.hidden = !on.has(im.dataset.k); });
+          $("view-field").hidden = !hoodie;
+          const D = SD[d], col = SCOL[color], lg = logo === "n49" ? "N49 eye" : "ICE COLD logo";
+          const tag = !hoodie ? "Sweat set" : view === "front" ? "Front view" : "Back view";
+          $("stage-tag").textContent = tag;
+          $("stage").setAttribute("aria-label", D.n + (hoodie ? " hoodie" : " sweat set") + " in " + col + ", " + tag.toLowerCase());
+          const cap = $("studio-cap");
+          cap.replaceChildren();
+          cap.append(el("b", null, D.n + (hoodie ? "" : " Set")));
+          cap.append(hoodie
+            ? " on " + col + " — " + (D.line ? D.line + " " : lg + " up front, ICE COLD across the lower back. ") + D.hype
+            : " on " + col + " — full art on the hoodie, " + lg + " on the chest, N49 on the hip. " + D.hype);
+          showPrice($("studio-price"), PRODUCTS[studioId()].price, false);
+          $("studio-msg").textContent = "";
+          delete $("studio-msg").dataset.err;
+        }
+        form.addEventListener("change", updateStudio);
+        if (SALE_ON) form.querySelectorAll('input[name="style"]').forEach((r) => {
+          const p = PRODUCTS[(r.value === "set" ? "set-" : "hoodie-") + "winged-rider"].price;
+          const span = r.nextElementSibling;
+          span.replaceChildren(r.value === "set" ? "Sweat Set · " : "Hoodie · ", el("s", null, "$" + p), " $" + sale(p));
+        });
+
+        $("studio-add").addEventListener("click", () => {
+          const msg = $("studio-msg");
+          if (!pick("size")) {
+            msg.dataset.err = "";
+            msg.textContent = "Pick a size first.";
+            const first = form.querySelector('input[name="size"]');
+            if (first) first.focus();
+            return;
+          }
+          delete msg.dataset.err;
+          const n = addToCart(studioId(), studioChoice(), 1);
+          msg.textContent = n > 0 ? "Added: " + lineName(PRODUCTS[studioId()], studioChoice()) + "." : "Max " + MAX_QTY + " per item.";
+        });
+
+        openStudio = (style, design, colorName, logoVal, size) => {
+          setPick("style", style);
+          setPick("design", design);
+          if (COLKEY[colorName]) setPick("color", COLKEY[colorName]);
+          if (LOGOKEY[logoVal]) setPick("logo", LOGOKEY[logoVal]);
+          if (size) setPick("size", size);
+          if (style === "hoodie") setPick("view", "back");
+          updateStudio();
+          $("studio").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        };
+        updateStudio();
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
