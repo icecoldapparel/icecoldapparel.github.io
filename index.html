@@ -347,8 +347,8 @@
               <fieldset class="x-field">
                 <legend>Style</legend>
                 <div class="x-opts">
-                  <label class="x-opt"><input type="radio" name="style" value="hoodie" checked /><span>Hoodie · $55</span></label>
-                  <label class="x-opt"><input type="radio" name="style" value="set" /><span>Sweat Set · $85</span></label>
+                  <label class="x-opt"><input type="radio" name="style" value="hoodie" checked /><span>Hoodie · $42</span></label>
+                  <label class="x-opt"><input type="radio" name="style" value="set" /><span>Sweat Set · $70</span></label>
                 </div>
               </fieldset>
               <fieldset class="x-field">
@@ -402,7 +402,7 @@
 
             <div class="x-buy">
               <div class="x-buy__row">
-                <p class="x-price" id="studio-price">$55.00</p>
+                <p class="x-price" id="studio-price">$42.00</p>
                 <button class="x-cta" type="button" id="studio-add">Add to cart</button>
               </div>
               <p class="x-msg" id="studio-msg" aria-live="polite"></p>
@@ -902,31 +902,31 @@
         const AOP = ["Black base", "White base"];
         const IPHONES = ["iPhone 13", "iPhone 13 Pro", "iPhone 14", "iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max"];
         const GALAXY = ["Galaxy S22", "Galaxy S23", "Galaxy S23 Ultra", "Galaxy S24", "Galaxy S24 Ultra"];
-        const HOODIE = (name, design) => ({ name, cat: "Hoodies", who: "Unisex", price: 55, isNew: true, studio: { style: "hoodie", design }, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] });
-        const SET = (name, design) => ({ name, cat: "Sweat Sets", who: "Unisex", price: 85, isNew: true, studio: { style: "set", design }, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] });
+        const HOODIE = (name, design) => ({ name, cat: "Hoodies", who: "Unisex", price: 42, isNew: true, studio: { style: "hoodie", design }, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] });
+        const SET = (name, design) => ({ name, cat: "Sweat Sets", who: "Unisex", price: 70, isNew: true, studio: { style: "set", design }, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] });
         const CARRY = (name, cat, price, colors, ...extra) => ({ name, cat, price, isNew: true, opts: [D, C(...colors), ...extra] });
         const ONESIZE = { label: "Size", values: ["One size (adjustable)"], def: "One size (adjustable)" };
-        const SNAPC = (name, look) => ({ name: name + " Snapback", cat: "Hats & Accessories", who: "Snapback Collection", price: 35, isNew: true, note: "Embroidered · " + look + ". One size, adjustable snap.", opts: [C(look.split(",")[0].split("/")[0].trim()), ONESIZE] });
+        const SNAPC = (name, look) => ({ name: name + " Snapback", cat: "Hats & Accessories", who: "Snapback Collection", price: 32, isNew: true, note: "Embroidered · " + look + ". One size, adjustable snap.", opts: [C(look.split(",")[0].split("/")[0].trim()), ONESIZE] });
         const CLOTHING = ["Hoodies", "Sweat Sets", "Tees", "Swim", "Underwear & Socks"];
 
         // The only source of prices. Never read from the DOM or user input.
         const RAW = {
-          "chrome-drip-hoodie": { name: "ICE COLD Chrome Drip Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 55, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
-          "frozen-abyss-hoodie": { name: "Frozen Abyss Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 55, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
-          "exp-n49-zip": { name: "EXP-N49 Classified Zip Hoodie", cat: "Hoodies", who: "Men", price: 65, opts: [C(...ZIP), Z(ADULT)] },
-          "freeze-world-zip": { name: "Freeze The World Zip Hoodie", cat: "Hoodies", who: "Men", price: 65, opts: [C(...ZIP), Z(ADULT)] },
-          "n49-astro-set": { name: "N49 Astro Skull Sweatsuit Set (hoodie + joggers)", cat: "Sweat Sets", who: "Men", price: 90, opts: [C("Black", "Navy", "Heather Grey"), Z(ADULT)] },
-          "ice-machine-bomber": { name: "Ice Machine Bomber Jacket", cat: "Hoodies", who: "Unisex", price: 95, opts: [C("Black"), Z(ADULT)] },
-          "n49-eye-crop-zip": { name: "N49 Eye Cropped Zip Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C("Black", "Bone", "Coffee", "Matcha"), Z(WOMEN)] },
-          "n49-ufo-crop": { name: "N49 Roadside UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C(...CROP), Z(S_2XL)] },
-          "ice-cold-ufo-crop": { name: "Ice Cold UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 55, opts: [C(...CROP), Z(S_2XL)] },
-          "n49-winter-set": { name: "N49 Winter Sweatsuit Set (crop hoodie + joggers)", cat: "Sweat Sets", who: "Women", price: 85, opts: [C("Black", "Storm"), Z(S_2XL)] },
-          "praying-ice-tee": { name: "Praying Ice Graphic Tee", cat: "Tees", who: "Unisex", price: 32, opts: [C(...TEE), Z(ADULT)] },
-          "kraken-ship-tee": { name: "Kraken Ship Graphic Tee", cat: "Tees", who: "Unisex", price: 30, opts: [C(...TEE), Z(ADULT)] },
-          "ice-cold-soda-tee": { name: "Ice Cold Soda Graphic Tee", cat: "Tees", who: "Unisex", price: 30, opts: [C(...TEE), Z(ADULT)] },
+          "chrome-drip-hoodie": { name: "ICE COLD Chrome Drip Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 42, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
+          "frozen-abyss-hoodie": { name: "Frozen Abyss Pullover Hoodie", cat: "Hoodies", who: "Unisex", price: 42, opts: [C("Black", "Navy", "Heather Grey", "White"), Z(S_2XL)] },
+          "exp-n49-zip": { name: "EXP-N49 Classified Zip Hoodie", cat: "Hoodies", who: "Men", price: 50, opts: [C(...ZIP), Z(ADULT)] },
+          "freeze-world-zip": { name: "Freeze The World Zip Hoodie", cat: "Hoodies", who: "Men", price: 50, opts: [C(...ZIP), Z(ADULT)] },
+          "n49-astro-set": { name: "N49 Astro Skull Sweatsuit Set (hoodie + joggers)", cat: "Sweat Sets", who: "Men", price: 72, opts: [C("Black", "Navy", "Heather Grey"), Z(ADULT)] },
+          "ice-machine-bomber": { name: "Ice Machine Bomber Jacket", cat: "Hoodies", who: "Unisex", price: 80, opts: [C("Black"), Z(ADULT)] },
+          "n49-eye-crop-zip": { name: "N49 Eye Cropped Zip Hoodie", cat: "Hoodies", who: "Women", price: 50, opts: [C("Black", "Bone", "Coffee", "Matcha"), Z(WOMEN)] },
+          "n49-ufo-crop": { name: "N49 Roadside UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 50, opts: [C(...CROP), Z(S_2XL)] },
+          "ice-cold-ufo-crop": { name: "Ice Cold UFO Cropped Pullover Hoodie", cat: "Hoodies", who: "Women", price: 50, opts: [C(...CROP), Z(S_2XL)] },
+          "n49-winter-set": { name: "N49 Winter Sweatsuit Set (crop hoodie + joggers)", cat: "Sweat Sets", who: "Women", price: 70, opts: [C("Black", "Storm"), Z(S_2XL)] },
+          "praying-ice-tee": { name: "Praying Ice Graphic Tee", cat: "Tees", who: "Unisex", price: 27, opts: [C(...TEE), Z(ADULT)] },
+          "kraken-ship-tee": { name: "Kraken Ship Graphic Tee", cat: "Tees", who: "Unisex", price: 25, opts: [C(...TEE), Z(ADULT)] },
+          "ice-cold-soda-tee": { name: "Ice Cold Soda Graphic Tee", cat: "Tees", who: "Unisex", price: 25, opts: [C(...TEE), Z(ADULT)] },
           "chrome-drip-beanie-socks": {
             name: "Chrome Drip Beanie & Socks", cat: "Hats & Accessories",
-            opts: [{ label: "Option", ph: "Choose", values: ["Beanie only", "Crew Socks only", "Beanie + Socks combo"], prices: { "Beanie only": 25, "Crew Socks only": 18, "Beanie + Socks combo": 35 } }, C("Black", "Heather Grey", "White", "Navy", "Dark Grey", "Red", "Olive", "Baby Pink")],
+            opts: [{ label: "Option", ph: "Choose", values: ["Beanie only", "Crew Socks only", "Beanie + Socks combo"], prices: { "Beanie only": 22, "Crew Socks only": 16, "Beanie + Socks combo": 32 } }, C("Black", "Heather Grey", "White", "Navy", "Dark Grey", "Red", "Olive", "Baby Pink")],
           },
 
           // New drop
@@ -950,58 +950,58 @@
           "set-n49-northern-lights": SET("N49 Northern Lights Set", "n49-winter-wide"),
           "set-snow-wolf": SET("Snow Wolf Set", "snow-wolf"),
           "set-winged-rider": SET("Winged Rider Set", "winged-rider"),
-          "set-frozen-abyss": { name: "Frozen Abyss Men's Set", cat: "Sweat Sets", who: "Men", price: 95, isNew: true, opts: [C("Black", "White"), Z(ADULT)] },
-          "set-kraken": { name: "Kraken Men's Set", cat: "Sweat Sets", who: "Men", price: 80, isNew: true, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] },
-          "set-ufo-cow-women": { name: "UFO Cow Women's Set", cat: "Sweat Sets", who: "Women", price: 90, isNew: true, note: "Design prints on the back of the crop zip.", opts: [C("Black"), Z(XS_3XL)] },
-          "set-praying-ice-women": { name: "Praying Ice Women's Set", cat: "Sweat Sets", who: "Women", price: 100, isNew: true, opts: [C("Pepper", "Ivory", "Blue Jean", "Hydrangea", "Peachy"), Z(S_2XL)] },
-          "string-bikini": { name: "Ice Cold String Bikini", cat: "Swim", who: "Women", price: 48, isNew: true, opts: [C("Black", "Pink", "Icy Blue"), Z(XXS_6XL)] },
-          "bandeau-bikini": { name: "N49 Bandeau Bikini", cat: "Swim", who: "Women", price: 50, isNew: true, opts: [C("Black", "White", "Lavender"), Z(XXS_6XL)] },
-          "highwaist-bikini": { name: "Kraken High-Waist Bikini", cat: "Swim", who: "Women", price: 55, isNew: true, opts: [C("Black", "Navy"), Z(XS_3XL)] },
-          "onepiece": { name: "Ice Cold One-Piece", cat: "Swim", who: "Women", price: 48, isNew: true, opts: [C("Black", "White"), Z(XS_3XL)] },
-          "snapback-n49-eye": { name: "N49 Eye Snapback", cat: "Hats & Accessories", who: "One size", price: 35, isNew: true, opts: [DDEF("N49 Eye"), C(...SNAP)] },
-          "snapback-ice-cold": { name: "Ice Cold Snapback", cat: "Hats & Accessories", who: "One size", price: 35, isNew: true, opts: [DDEF("Ice Cold Chrome"), C(...SNAP)] },
-          "bandana-skull": { name: "Skull Bandana", cat: "Hats & Accessories", price: 20, isNew: true, opts: [C("Black", "Icy Blue", "Red", "White"), Z(SML)] },
-          "gaiter-n49": { name: "N49 Neck Gaiter", cat: "Hats & Accessories", who: "One size", price: 20, isNew: true, opts: [C("Black", "Icy Blue", "Grey")] },
-          "briefs-ice-cold": { name: "Ice Cold Men's Briefs", cat: "Underwear & Socks", who: "Men", price: 35, isNew: true, opts: [C("Black", "Navy", "Icy Blue"), Z(XS_3XL)] },
-          "string-bottom": { name: "Ice Cold String Bottom", cat: "Underwear & Socks", who: "Women", price: 25, isNew: true, opts: [C("Black", "Pink", "Icy Blue", "Red"), Z(XXS_6XL)] },
-          "socks-soda": { name: "Soda Socks", cat: "Underwear & Socks", who: "Unisex", price: 16, isNew: true, opts: [C("Black", "White", "Icy Blue"), Z(SML)] },
+          "set-frozen-abyss": { name: "Frozen Abyss Men's Set", cat: "Sweat Sets", who: "Men", price: 80, isNew: true, opts: [C("Black", "White"), Z(ADULT)] },
+          "set-kraken": { name: "Kraken Men's Set", cat: "Sweat Sets", who: "Men", price: 68, isNew: true, opts: [C("Black", "Navy", "Heather Grey"), Z(S_2XL)] },
+          "set-ufo-cow-women": { name: "UFO Cow Women's Set", cat: "Sweat Sets", who: "Women", price: 76, isNew: true, note: "Design prints on the back of the crop zip.", opts: [C("Black"), Z(XS_3XL)] },
+          "set-praying-ice-women": { name: "Praying Ice Women's Set", cat: "Sweat Sets", who: "Women", price: 85, isNew: true, opts: [C("Pepper", "Ivory", "Blue Jean", "Hydrangea", "Peachy"), Z(S_2XL)] },
+          "string-bikini": { name: "Ice Cold String Bikini", cat: "Swim", who: "Women", price: 42, isNew: true, opts: [C("Black", "Pink", "Icy Blue"), Z(XXS_6XL)] },
+          "bandeau-bikini": { name: "N49 Bandeau Bikini", cat: "Swim", who: "Women", price: 44, isNew: true, opts: [C("Black", "White", "Lavender"), Z(XXS_6XL)] },
+          "highwaist-bikini": { name: "Kraken High-Waist Bikini", cat: "Swim", who: "Women", price: 48, isNew: true, opts: [C("Black", "Navy"), Z(XS_3XL)] },
+          "onepiece": { name: "Ice Cold One-Piece", cat: "Swim", who: "Women", price: 40, isNew: true, opts: [C("Black", "White"), Z(XS_3XL)] },
+          "snapback-n49-eye": { name: "N49 Eye Snapback", cat: "Hats & Accessories", who: "One size", price: 32, isNew: true, opts: [DDEF("N49 Eye"), C(...SNAP)] },
+          "snapback-ice-cold": { name: "Ice Cold Snapback", cat: "Hats & Accessories", who: "One size", price: 32, isNew: true, opts: [DDEF("Ice Cold Chrome"), C(...SNAP)] },
+          "bandana-skull": { name: "Skull Bandana", cat: "Hats & Accessories", price: 17, isNew: true, opts: [C("Black", "Icy Blue", "Red", "White"), Z(SML)] },
+          "gaiter-n49": { name: "N49 Neck Gaiter", cat: "Hats & Accessories", who: "One size", price: 17, isNew: true, opts: [C("Black", "Icy Blue", "Grey")] },
+          "briefs-ice-cold": { name: "Ice Cold Men's Briefs", cat: "Underwear & Socks", who: "Men", price: 30, isNew: true, opts: [C("Black", "Navy", "Icy Blue"), Z(XS_3XL)] },
+          "string-bottom": { name: "Ice Cold String Bottom", cat: "Underwear & Socks", who: "Women", price: 21, isNew: true, opts: [C("Black", "Pink", "Icy Blue", "Red"), Z(XXS_6XL)] },
+          "socks-soda": { name: "Soda Socks", cat: "Underwear & Socks", who: "Unisex", price: 14, isNew: true, opts: [C("Black", "White", "Icy Blue"), Z(SML)] },
           "slides": {
-            name: "Ice Cold Slides", cat: "Footwear", who: "Women's & Men's", price: 50, isNew: true,
+            name: "Ice Cold Slides", cat: "Footwear", who: "Women's & Men's", price: 44, isNew: true,
             opts: [C("Black", "White"), { label: "Size", ph: "Choose size", groups: [
               { label: "Women's", values: ["5.5", "6.5", "7.5", "8.5", "9.5", "10.5", "11.5"] },
               { label: "Men's", values: ["6.5", "7.5", "8.5", "9.5", "10.5", "11.5", "12.5"] },
             ] }],
           },
-          "tote-bag": CARRY("Tote Bag", "Bags", 35, ["Black", "Natural"]),
-          "drawstring-bag": CARRY("Drawstring Bag", "Bags", 30, AOP),
-          "crossbody-bag": CARRY("Crossbody Bag", "Bags", 45, AOP),
-          "backpack": CARRY("Backpack", "Bags", 65, AOP),
-          "fanny-pack": CARRY("Fanny Pack", "Bags", 45, AOP),
-          "duffle-bag": CARRY("Duffle Bag", "Bags", 110, AOP),
-          "mug": CARRY("Black Mug 11 oz", "Cups", 20, ["Black", "Black with white inside"]),
-          "tumbler": CARRY("Stainless Tumbler 20 oz", "Cups", 38, ["Black", "White", "Stainless"]),
+          "tote-bag": CARRY("Tote Bag", "Bags", 29, ["Black", "Natural"]),
+          "drawstring-bag": CARRY("Drawstring Bag", "Bags", 25, AOP),
+          "crossbody-bag": CARRY("Crossbody Bag", "Bags", 38, AOP),
+          "backpack": CARRY("Backpack", "Bags", 55, AOP),
+          "fanny-pack": CARRY("Fanny Pack", "Bags", 38, AOP),
+          "duffle-bag": CARRY("Duffle Bag", "Bags", 95, AOP),
+          "mug": CARRY("Black Mug 11 oz", "Cups", 16, ["Black", "Black with white inside"]),
+          "tumbler": CARRY("Stainless Tumbler 20 oz", "Cups", 32, ["Black", "White", "Stainless"]),
 
-          "iphone-case": CARRY("iPhone Tough Case", "Phone & Tech", 30, AOP, M(IPHONES)),
-          "samsung-case": CARRY("Samsung Tough Case", "Phone & Tech", 30, AOP, M(GALAXY)),
-          "magsafe-case": CARRY("iPhone MagSafe Case", "Phone & Tech", 35, AOP, M(IPHONES)),
-          "airpods-case": CARRY("AirPods Case", "Phone & Tech", 22, AOP, M(["AirPods", "AirPods Pro"])),
-          "laptop-sleeve": CARRY("Laptop Sleeve", "Phone & Tech", 40, AOP, Z(["13 in", "15 in"])),
-          "mouse-pad": CARRY("Mouse Pad", "Phone & Tech", 18, AOP),
-          "gaming-mouse-pad": CARRY("Gaming Mouse Pad", "Phone & Tech", 28, AOP),
-          "desk-mat": CARRY("Desk Mat", "Phone & Tech", 25, AOP),
+          "iphone-case": CARRY("iPhone Tough Case", "Phone & Tech", 25, AOP, M(IPHONES)),
+          "samsung-case": CARRY("Samsung Tough Case", "Phone & Tech", 25, AOP, M(GALAXY)),
+          "magsafe-case": CARRY("iPhone MagSafe Case", "Phone & Tech", 29, AOP, M(IPHONES)),
+          "airpods-case": CARRY("AirPods Case", "Phone & Tech", 18, AOP, M(["AirPods", "AirPods Pro"])),
+          "laptop-sleeve": CARRY("Laptop Sleeve", "Phone & Tech", 34, AOP, Z(["13 in", "15 in"])),
+          "mouse-pad": CARRY("Mouse Pad", "Phone & Tech", 15, AOP),
+          "gaming-mouse-pad": CARRY("Gaming Mouse Pad", "Phone & Tech", 23, AOP),
+          "desk-mat": CARRY("Desk Mat", "Phone & Tech", 20, AOP),
 
-          "tapestry": CARRY("Wall Tapestry", "Home", 40, AOP),
-          "poster": CARRY("Poster", "Home", 20, AOP),
-          "canvas": CARRY("Canvas Print", "Home", 45, AOP),
-          "flag": CARRY("Flag", "Home", 40, AOP),
-          "throw-blanket": CARRY("Throw Blanket", "Home", 55, AOP),
-          "sherpa-blanket": CARRY("Sherpa Blanket", "Home", 65, AOP),
-          "pillow": CARRY("Pillow", "Home", 32, AOP),
-          "shower-curtain": CARRY("Shower Curtain", "Home", 65, AOP),
-          "bath-mat": CARRY("Bath Mat", "Home", 35, AOP),
-          "area-rug": CARRY("Area Rug", "Home", 60, AOP),
-          "beach-towel": CARRY("Beach Towel", "Home", 50, AOP),
-          "duvet": CARRY("Duvet Cover", "Home", 130, AOP),
+          "tapestry": CARRY("Wall Tapestry", "Home", 33, AOP),
+          "poster": CARRY("Poster", "Home", 16, AOP),
+          "canvas": CARRY("Canvas Print", "Home", 36, AOP),
+          "flag": CARRY("Flag", "Home", 34, AOP),
+          "throw-blanket": CARRY("Throw Blanket", "Home", 45, AOP),
+          "sherpa-blanket": CARRY("Sherpa Blanket", "Home", 54, AOP),
+          "pillow": CARRY("Pillow", "Home", 26, AOP),
+          "shower-curtain": CARRY("Shower Curtain", "Home", 55, AOP),
+          "bath-mat": CARRY("Bath Mat", "Home", 29, AOP),
+          "area-rug": CARRY("Area Rug", "Home", 49, AOP),
+          "beach-towel": CARRY("Beach Towel", "Home", 42, AOP),
+          "duvet": CARRY("Duvet Cover", "Home", 110, AOP),
 
           "snap-white-boy": SNAPC("White Boy", "Black, skull ICE COLD logo, green under-brim"),
           "snap-scumbag-skull": SNAPC("Scumbag Skull", "Black, green under-brim"),
@@ -1011,28 +1011,28 @@
           "snap-stay-cold": SNAPC("Stay Cold", "Charcoal/light blue, soda bottle"),
           "snap-upstate-north": SNAPC("Upstate North", "Black, skeleton logo"),
           "snap-scumbag-skeleton": SNAPC("Scumbag Skeleton", "Black/grey, skeleton logo"),
-          "bucket-hat": { ...CARRY("Bucket Hat", "Hats & Accessories", 32, ["Black", "Navy", "White"]), note: "Solid hat with your design embroidered." },
-          "reversible-bucket-hat": CARRY("Reversible Bucket Hat", "Hats & Accessories", 45, AOP),
-          "dad-hat": CARRY("Dad Hat", "Hats & Accessories", 30, ["Black", "Navy", "Khaki", "White", "Stone", "Dark Grey", "Green Camo", "Light Blue"]),
-          "trucker-hat": CARRY("Trucker Hat", "Hats & Accessories", 30, ["Black", "Black/White", "Navy/White", "Charcoal/Black", "Heather Grey/White", "White", "Navy", "Red"]),
-          "pompom-beanie": CARRY("Pom-Pom Beanie", "Hats & Accessories", 28, ["Black", "French Navy", "Graphite Grey", "White", "Burgundy", "Moss Green"]),
-          "aop-beanie": CARRY("All-Over Beanie", "Hats & Accessories", 28, AOP),
+          "bucket-hat": { ...CARRY("Bucket Hat", "Hats & Accessories", 27, ["Black", "Navy", "White"]), note: "Solid hat with your design embroidered." },
+          "reversible-bucket-hat": CARRY("Reversible Bucket Hat", "Hats & Accessories", 38, AOP),
+          "dad-hat": CARRY("Dad Hat", "Hats & Accessories", 25, ["Black", "Navy", "Khaki", "White", "Stone", "Dark Grey", "Green Camo", "Light Blue"]),
+          "trucker-hat": CARRY("Trucker Hat", "Hats & Accessories", 25, ["Black", "Black/White", "Navy/White", "Charcoal/Black", "Heather Grey/White", "White", "Navy", "Red"]),
+          "pompom-beanie": CARRY("Pom-Pom Beanie", "Hats & Accessories", 23, ["Black", "French Navy", "Graphite Grey", "White", "Burgundy", "Moss Green"]),
+          "aop-beanie": CARRY("All-Over Beanie", "Hats & Accessories", 23, AOP),
 
-          "stickers": CARRY("Sticker", "Small Stuff", 5, ["White border", "Clear"]),
-          "holo-stickers": CARRY("Holographic Sticker", "Small Stuff", 7, ["Holographic"]),
-          "pin-buttons": CARRY("Pin Button Set", "Small Stuff", 15, AOP),
-          "patch": CARRY("Embroidered Patch", "Small Stuff", 15, ["Black border", "White border"]),
+          "stickers": CARRY("Sticker", "Small Stuff", 4, ["White border", "Clear"]),
+          "holo-stickers": CARRY("Holographic Sticker", "Small Stuff", 6, ["Holographic"]),
+          "pin-buttons": CARRY("Pin Button Set", "Small Stuff", 12, AOP),
+          "patch": CARRY("Embroidered Patch", "Small Stuff", 13, ["Black border", "White border"]),
 
-          "flip-flops": CARRY("Flip Flops", "Footwear", 30, ["Black straps", "White straps"], Z(["S", "M", "L", "XL"])),
-          "hightop-men": CARRY("High-Top Canvas Shoes Men", "Footwear", 75, ["Black sole", "White sole"], Z(["Men's 6", "Men's 7", "Men's 8", "Men's 9", "Men's 10", "Men's 11", "Men's 12", "Men's 13", "Men's 14"])),
-          "hightop-women": CARRY("High-Top Canvas Shoes Women", "Footwear", 75, ["Black sole", "White sole"], Z(["Women's 5.5", "Women's 6.5", "Women's 7.5", "Women's 8.5", "Women's 9.5", "Women's 10.5", "Women's 11.5", "Women's 12"])),
+          "flip-flops": CARRY("Flip Flops", "Footwear", 25, ["Black straps", "White straps"], Z(["S", "M", "L", "XL"])),
+          "hightop-men": CARRY("High-Top Canvas Shoes Men", "Footwear", 64, ["Black sole", "White sole"], Z(["Men's 6", "Men's 7", "Men's 8", "Men's 9", "Men's 10", "Men's 11", "Men's 12", "Men's 13", "Men's 14"])),
+          "hightop-women": CARRY("High-Top Canvas Shoes Women", "Footwear", 64, ["Black sole", "White sole"], Z(["Women's 5.5", "Women's 6.5", "Women's 7.5", "Women's 8.5", "Women's 9.5", "Women's 10.5", "Women's 11.5", "Women's 12"])),
 
-          "water-bottle": CARRY("Water Bottle", "Drinkware & More", 40, ["Black", "White", "Stainless"]),
-          "can-glass": CARRY("Can Glass", "Drinkware & More", 22, ["Clear", "Frosted"]),
-          "candle": CARRY("Candle", "Drinkware & More", 28, ["Amber jar", "Clear jar"]),
-          "yoga-mat": CARRY("Yoga Mat", "Drinkware & More", 70, AOP),
-          "pet-bandana": CARRY("Pet Bandana", "Drinkware & More", 25, AOP, Z(["S", "M", "L"])),
-          "ornament": CARRY("Acrylic Ornament", "Drinkware & More", 15, AOP),
+          "water-bottle": CARRY("Water Bottle", "Drinkware & More", 34, ["Black", "White", "Stainless"]),
+          "can-glass": CARRY("Can Glass", "Drinkware & More", 18, ["Clear", "Frosted"]),
+          "candle": CARRY("Candle", "Drinkware & More", 23, ["Amber jar", "Clear jar"]),
+          "yoga-mat": CARRY("Yoga Mat", "Drinkware & More", 60, AOP),
+          "pet-bandana": CARRY("Pet Bandana", "Drinkware & More", 21, AOP, Z(["S", "M", "L"])),
+          "ornament": CARRY("Acrylic Ornament", "Drinkware & More", 12, AOP),
         };
         // Every piece of clothing gets the front-logo pick right after its color.
         Object.values(RAW).forEach((p) => {
