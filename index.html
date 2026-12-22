@@ -2,6 +2,7 @@
 <!-- Before going live: host on HTTPS, set PAYPAL_EMAIL, and always confirm each order's amount in PayPal before shipping. -->
 <html lang="en" data-theme="dark">
   <head>
+    <meta name="p:domain_verify" content="9eeddea05ce585f82e0a39d426971589"/>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
@@ -143,6 +144,7 @@
       .x-note { font: var(--type-caption); color: var(--text-secondary); }
       .x-row .x-wide { grid-column: 1 / -1; }
       .x-card__img img { width: 100%; height: 100%; object-fit: contain; }
+      .x-card__img{position:relative}.x-special{position:absolute;top:10px;left:10px;z-index:2;background:#b3121b;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
       .x-card__body { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; }
       .x-card h3 { font: var(--type-body-strong); }
       .x-tag { align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); background: #16303f; color: var(--x-ice); font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -513,7 +515,7 @@
             </div>
 
             <div class="x-group" data-cat="Sweat Sets" id="cat-sets">
-              <div class="x-group__head"><h3 class="x-head x-chrome">Sweat Sets</h3><p>Hoodie + joggers</p></div>
+              <div class="x-group__head"><h3 class="x-head x-chrome">Sweat Sets</h3><p>Hoodie + joggers</p><p class="x-setdeal" data-ends="2027-01-01T00:00:00-05:00" style="color:#ff5a5f;font-weight:700">🎁 Buy any set, get 1 more item 50% off. Ends Dec 31.</p></div>
               <div class="x-grid">
                 <article class="x-card" data-id="n49-astro-set">
                   <div class="x-card__img"><img src="mock-n49-sweatsuit.jpg" alt="N49 Astro Skull Sweatsuit Set, hoodie and joggers" loading="lazy" /></div>
@@ -625,6 +627,7 @@
             <div class="x-group" data-cat="Hats &amp; Accessories" id="cat-newhats">
               <div class="x-group__head"><h3 class="x-head x-chrome">Snapback Collection &amp; Hats</h3><p>Snapback Collection, plus hats in any of 25 designs</p></div>
               <div class="x-grid">
+                <article class="x-card is-special" data-id="snap-state-property" data-ends="2027-01-01T00:00:00-05:00"><div class="x-card__img"><span class="x-special">Special Edition · Ends Dec 31</span><img src="snap-state-property.jpg" alt="State Property special edition snapback, navy with skeleton logo, STATE PROPERTY side and UPSTATE NORTH brim" loading="lazy" /></div><div class="x-card__body"></div></article>
                 <article class="x-card" data-id="snap-white-boy"><div class="x-card__img"><img src="snap-white-boy.jpg" alt="White Boy snapback, black with skull ICE COLD logo and green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
                 <article class="x-card" data-id="snap-scumbag-skull"><div class="x-card__img"><img src="snap-scumbag-skull.jpg" alt="Scumbag Skull snapback, black with green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
                 <article class="x-card" data-id="snap-nasty-north"><div class="x-card__img"><img src="snap-nasty-north.jpg" alt="Nasty North snapback, navy with UFO logo and green under-brim" loading="lazy" /></div><div class="x-card__body"></div></article>
@@ -860,6 +863,7 @@
       <div class="x-sum">
         <dl>
           <div><dt>Subtotal</dt><dd id="sum-sub">$0.00</dd></div>
+          <div id="deal-row" hidden><dt>Set deal: 1 item 50% off</dt><dd id="sum-deal">-$0.00</dd></div>
           <div id="disc-row" hidden><dt>ICE COLD Club 10%</dt><dd id="sum-disc">-$0.00</dd></div>
           <div><dt>Shipping</dt><dd id="sum-ship">$0.00</dd></div>
           <div class="x-total"><dt>Estimated total</dt><dd id="sum-total">$0.00</dd></div>
@@ -1019,6 +1023,7 @@
           "beach-towel": CARRY("Beach Towel", "Home", 42, AOP),
           "duvet": CARRY("Duvet Cover", "Home", 110, AOP),
 
+          "snap-state-property": { name: "State Property Snapback (Special Edition)", cat: "Hats & Accessories", who: "Snapback Collection", price: 32, isNew: true, note: "Limited special edition, only until New Year's. Embroidered · Navy, skeleton logo, STATE PROPERTY on the side, UPSTATE NORTH under-brim. One size, adjustable snap.", opts: [C("Navy"), ONESIZE] },
           "snap-white-boy": SNAPC("White Boy", "Black, skull ICE COLD logo, green under-brim"),
           "snap-scumbag-skull": SNAPC("Scumbag Skull", "Black, green under-brim"),
           "snap-nasty-north": SNAPC("Nasty North", "Navy, UFO logo, green under-brim"),
@@ -1287,9 +1292,21 @@
         try { isMember = localStorage.getItem("icc_member") === "1"; } catch (e) {}
         function totals() {
           const sub = cart.reduce((s, l) => s + priceFor(l.id, l.choice) * l.qty, 0);
-          const disc = isMember ? Math.round(sub * 10) / 100 : 0;
+          // Set deal: buy a 2-piece sweat set, get one other item 50% off (lowest-priced other item). Ends Dec 31, 2026.
+          let deal = 0;
+          if (Date.now() < Date.parse("2027-01-01T00:00:00-05:00")) {
+            const units = [];
+            cart.forEach((l) => { const pr = priceFor(l.id, l.choice) || 0; for (let k = 0; k < l.qty; k++) units.push({ pr, set: PRODUCTS[l.id] && PRODUCTS[l.id].cat === "Sweat Sets" }); });
+            const sets = units.filter((u) => u.set).sort((a, b) => b.pr - a.pr);
+            if (sets.length && units.length > 1) {
+              const rest = units.slice(); rest.splice(rest.indexOf(sets[0]), 1);
+              deal = Math.round(Math.min(...rest.map((u) => u.pr)) * 50) / 100;
+            }
+          }
+          const club = isMember ? Math.round((sub - deal) * 10) / 100 : 0;
+          const disc = Math.round((deal + club) * 100) / 100;
           const ship = cart.length === 0 || sub >= FREE_OVER ? 0 : SHIP_FLAT;
-          return { sub, disc, ship, total: sub - disc + ship };
+          return { sub, deal, club, disc, ship, total: sub - disc + ship };
         }
 
         function render() {
@@ -1322,7 +1339,9 @@
           $("sum-ship").textContent = cart.length === 0 ? money(0) : t.ship === 0 ? "FREE" : money(t.ship);
           $("sum-total").textContent = money(t.total);
           $("disc-row").hidden = !(isMember && cart.length);
-          $("sum-disc").textContent = "-" + money(t.disc);
+          $("sum-disc").textContent = "-" + money(t.club);
+          $("deal-row").hidden = !(t.deal > 0);
+          $("sum-deal").textContent = "-" + money(t.deal);
           $("member-msg").textContent = isMember ? "Member discount applied ❄️" : "";
           $("free-hint").textContent = cart.length && t.sub < FREE_OVER
             ? "Add " + money(FREE_OVER - t.sub) + " more for free shipping."
@@ -1501,5 +1520,6 @@
         render();
       })();
     </script>
-  </body>
+  <script>(function(){var now=Date.now();document.querySelectorAll('[data-ends]').forEach(function(el){if(now>=Date.parse(el.getAttribute('data-ends')))el.remove();});})();</script>
+</body>
 </html>
