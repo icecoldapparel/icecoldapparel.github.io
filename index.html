@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action https://www.paypal.com; base-uri 'none'"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://formsubmit.co; form-action https://www.paypal.com; base-uri 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>ICE COLD APPAREL Shop</title>
@@ -826,6 +826,16 @@
             </div>
           </div>
         </section>
+        <section class="x-club" id="club" aria-labelledby="club-title" style="max-width:640px;margin:48px auto;padding:28px 22px;border:1px solid rgba(150,200,255,.35);border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(120,180,255,.10),rgba(0,0,0,.25))">
+          <h2 class="x-head x-chrome" id="club-title">Join the ICE COLD Club</h2>
+          <p>Become an exclusive member and get <b>10% off every order</b>, plus first look at new drops and members-only deals.</p>
+          <form id="club-form" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+            <input id="club-name" type="text" placeholder="First name" autocomplete="given-name" maxlength="60" style="flex:1 1 140px;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff">
+            <input id="club-email" type="email" required placeholder="Email" autocomplete="email" maxlength="120" style="flex:2 1 200px;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff">
+            <button type="submit" class="x-paypal" style="flex:1 1 100%;max-width:320px;justify-content:center">Join free</button>
+          </form>
+          <p id="club-done" hidden style="margin-top:14px;font-size:1.1em">You're in! ❄️ Your member code is <b>ICECOLD10</b>. It's already applied to your cart on this device.</p>
+        </section>
       </main>
 
       <footer class="foot">
@@ -850,9 +860,15 @@
       <div class="x-sum">
         <dl>
           <div><dt>Subtotal</dt><dd id="sum-sub">$0.00</dd></div>
+          <div id="disc-row" hidden><dt>ICE COLD Club 10%</dt><dd id="sum-disc">-$0.00</dd></div>
           <div><dt>Shipping</dt><dd id="sum-ship">$0.00</dd></div>
           <div class="x-total"><dt>Estimated total</dt><dd id="sum-total">$0.00</dd></div>
         </dl>
+        <div id="member-row" style="display:flex;gap:6px;margin:8px 0">
+          <input id="member-code" type="text" placeholder="Member code" maxlength="20" autocapitalize="characters" style="flex:1;padding:10px;border-radius:10px;border:1px solid #555;background:#111;color:#fff">
+          <button type="button" id="member-apply" style="padding:10px 14px;border-radius:10px;border:1px solid #8cf;background:transparent;color:#8cf">Apply</button>
+        </div>
+        <p id="member-msg" style="margin:0 0 6px;font-size:.9em"></p>
         <p class="x-freehint" id="free-hint">Free shipping on orders $100+</p>
         <a class="x-paypal" id="checkout" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="button">Checkout with <b><i>Pay</i><span>Pal</span></b></a>
         <p class="x-fallback" id="fallback" hidden>PayPal didn't open? Tap this link: <a id="fallback-link" target="_blank" rel="noopener noreferrer"></a></p>
@@ -1265,10 +1281,15 @@
           return line.qty - before;
         }
 
+        // ICE COLD Club: members get 10% off the cart (stored on this device).
+        const MEMBER_CODE = "ICECOLD10";
+        let isMember = false;
+        try { isMember = localStorage.getItem("icc_member") === "1"; } catch (e) {}
         function totals() {
           const sub = cart.reduce((s, l) => s + priceFor(l.id, l.choice) * l.qty, 0);
+          const disc = isMember ? Math.round(sub * 10) / 100 : 0;
           const ship = cart.length === 0 || sub >= FREE_OVER ? 0 : SHIP_FLAT;
-          return { sub, ship, total: sub + ship };
+          return { sub, disc, ship, total: sub - disc + ship };
         }
 
         function render() {
@@ -1300,6 +1321,9 @@
           $("sum-sub").textContent = money(t.sub);
           $("sum-ship").textContent = cart.length === 0 ? money(0) : t.ship === 0 ? "FREE" : money(t.ship);
           $("sum-total").textContent = money(t.total);
+          $("disc-row").hidden = !(isMember && cart.length);
+          $("sum-disc").textContent = "-" + money(t.disc);
+          $("member-msg").textContent = isMember ? "Member discount applied ❄️" : "";
           $("free-hint").textContent = cart.length && t.sub < FREE_OVER
             ? "Add " + money(FREE_OVER - t.sub) + " more for free shipping."
             : cart.length ? "You've got free shipping." : "Free shipping on orders $100+";
@@ -1328,6 +1352,7 @@
             );
             if (n === 1) parts.push(["shipping_1", t.ship.toFixed(2)]);
           });
+          if (t.disc > 0) parts.push(["discount_amount_cart", t.disc.toFixed(2)]);
           return "https://www.paypal.com/cgi-bin/webscr?" + parts.map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
         }
 
@@ -1344,6 +1369,32 @@
           setTimeout(() => { fallback.hidden = false; }, 600);
         });
         checkout.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); checkout.click(); } });
+
+        /* ---------- ICE COLD Club ---------- */
+        function becomeMember() {
+          isMember = true;
+          try { localStorage.setItem("icc_member", "1"); } catch (e) {}
+          render();
+        }
+        $("member-apply").addEventListener("click", () => {
+          const v = $("member-code").value.trim().toUpperCase();
+          if (v === MEMBER_CODE) becomeMember();
+          else $("member-msg").textContent = "That code didn't work. Join the ICE COLD Club for yours.";
+        });
+        $("club-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = $("club-email").value.trim();
+          if (!email) return;
+          fetch("https://formsubmit.co/ajax/cusetreasures@icloud.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ _subject: "New ICE COLD Club member", name: $("club-name").value.trim(), email, _template: "table" }),
+          }).catch(() => {});
+          $("club-form").hidden = true;
+          $("club-done").hidden = false;
+          becomeMember();
+        });
+        if (isMember) { $("club-form").hidden = true; $("club-done").hidden = false; }
 
         /* ---------- Drawer ---------- */
         function openCart() {
