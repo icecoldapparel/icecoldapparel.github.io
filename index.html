@@ -265,7 +265,7 @@
   </head>
   <body>
     <div class="page" id="top">
-      <a class="x-salebar" href="#shop" data-filter="All" data-sale><span aria-hidden="true">❄</span> <span class="x-head">Ice Cold Christmas Sale</span> — <b>20% off everything</b> · Ends Dec 25 <span aria-hidden="true">❄</span></a>
+      <a class="x-salebar" href="#shop" data-filter="All" data-sale><span aria-hidden="true">❄</span> <span class="x-head">Ice Cold Holiday Sale</span> — <b>20% off everything</b> · Ends Dec 31 <span aria-hidden="true">❄</span></a>
       <header class="x-bar">
         <a class="x-mark x-head x-chrome" href="#top" aria-label="ICE COLD APPAREL, back to top">Ice Cold Apparel</a>
         <nav class="x-links" aria-label="Store">
@@ -290,7 +290,7 @@
       <main class="main">
         <section class="x-hero" aria-labelledby="hero-title">
           <img src="skull-logo-banner.jpg" alt="ICE COLD APPAREL icy skull logo" width="1024" height="559" />
-          <p class="x-salehero" data-sale><span class="x-head">Ice Cold Christmas Sale</span><span><b>20% off everything</b> · Ends Dec 25 · Already applied at checkout</span></p>
+          <p class="x-salehero" data-sale><span class="x-head">Ice Cold Holiday Sale</span><span><b>20% off everything</b> · Ends Dec 31 · Already applied at checkout</span></p>
           <p class="x-tagline">N49 · Where the winter grows cold and the people do too.</p>
           <h1 class="x-head x-chrome" id="hero-title">Stay Ice Cold.</h1>
           <p>Heavyweight streetwear for men and women. Hoodies, sweat sets, tees, swim, hats, underwear and footwear, plus phone cases, home goods, bags, drinkware and more in your pick of design.</p>
@@ -816,7 +816,7 @@
               <ul>
                 <li>Ships within 3 to 5 business days</li>
                 <li>Flat $6 US shipping</li>
-                <li>Free shipping on orders $100+</li>
+                <li>Free shipping on orders $50+</li>
               </ul>
             </div>
             <div>
@@ -873,7 +873,7 @@
           <button type="button" id="member-apply" style="padding:10px 14px;border-radius:10px;border:1px solid #8cf;background:transparent;color:#8cf">Apply</button>
         </div>
         <p id="member-msg" style="margin:0 0 6px;font-size:.9em"></p>
-        <p class="x-freehint" id="free-hint">Free shipping on orders $100+</p>
+        <p class="x-freehint" id="free-hint">Free shipping on orders $50+</p>
         <a class="x-paypal" id="checkout" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="button">Checkout with <b><i>Pay</i><span>Pal</span></b></a>
         <p class="x-fallback" id="fallback" hidden>PayPal didn't open? Tap this link: <a id="fallback-link" target="_blank" rel="noopener noreferrer"></a></p>
         <p class="x-secure">
@@ -898,7 +898,7 @@
       (function () {
         "use strict";
         const SHIP_FLAT = 6;
-        const FREE_OVER = 100;
+        const FREE_OVER = 50;
         const MAX_QTY = 10;
         const ADULT = ["S", "M", "L", "XL", "2XL", "3XL"];
         const WOMEN = ["XS", "S", "M", "L", "XL"];
@@ -1071,7 +1071,7 @@
         const lineName = (p, choice) => [p.name, ...choice].join(" - ");
 
         // Christmas sale: 20% off everything through the end of Dec 25, 2026 (visitor's local time).
-        const SALE_END = new Date(2026, 11, 25, 23, 59, 59, 999);
+        const SALE_END = new Date(2026, 11, 31, 23, 59, 59, 999);
         const SALE_ON = Date.now() <= SALE_END.getTime();
         const sale = (n) => (SALE_ON ? Math.round(n * 80) / 100 : n);
         document.querySelectorAll("[data-sale]").forEach((e) => { e.hidden = !SALE_ON; });
@@ -1345,7 +1345,7 @@
           $("member-msg").textContent = isMember ? "Member discount applied ❄️" : "";
           $("free-hint").textContent = cart.length && t.sub < FREE_OVER
             ? "Add " + money(FREE_OVER - t.sub) + " more for free shipping."
-            : cart.length ? "You've got free shipping." : "Free shipping on orders $100+";
+            : cart.length ? "You've got free shipping." : "Free shipping on orders $50+";
           $("cart-empty").hidden = cart.length > 0;
           const c = $("cart-count");
           c.textContent = String(count);
@@ -1365,7 +1365,7 @@
           cart.forEach((l, i) => {
             const n = i + 1, p = PRODUCTS[l.id];
             parts.push(
-              ["item_name_" + n, lineName(p, l.choice) + (SALE_ON ? " (Xmas 20% off)" : "")],
+              ["item_name_" + n, lineName(p, l.choice) + (SALE_ON ? " (Holiday 20% off)" : "")],
               ["amount_" + n, priceFor(l.id, l.choice).toFixed(2)],
               ["quantity_" + n, String(clampQty(l.qty))]
             );
